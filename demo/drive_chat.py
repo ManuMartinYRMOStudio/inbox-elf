@@ -5,7 +5,8 @@ Phase 1: ask the agent to process the inbox -> drafts + summary (nothing is sent
 Phase 2: the "human" approves in the chat -> the agent asks to run the single send command ->
          the exec-approval card appears -> the human clicks "Allow once" -> mails land in Mailpit.
 
-Usage: drive_chat.py [--record DIR] [--slow] [--shots DIR] [--no-approve]
+Usage: drive_chat.py [--record DIR] [--slow] [--shots DIR] [--no-approve] [--no-netcheck] [--deny]
+(--deny: the human clicks Deny on the approval card instead of Allow once; nothing is sent.)
 """
 import argparse, json, sys, time, urllib.request
 from pathlib import Path
@@ -21,7 +22,7 @@ PROMPT_2 = "Looks good. Approved: send drafts 001, 002, 003, 004, 005, 007 and 0
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--record"); ap.add_argument("--shots", default=str(ROOT / ".state/shots"))
-ap.add_argument("--slow", action="store_true"); ap.add_argument("--no-approve", action="store_true"); ap.add_argument("--no-netcheck", action="store_true")
+ap.add_argument("--slow", action="store_true"); ap.add_argument("--no-approve", action="store_true"); ap.add_argument("--no-netcheck", action="store_true"); ap.add_argument("--deny", action="store_true")
 a = ap.parse_args()
 shots = Path(a.shots); shots.mkdir(parents=True, exist_ok=True)
 T0 = time.time(); timeline = []
@@ -80,9 +81,15 @@ with sync_playwright() as p:
         if mail_count() != base: raise SystemExit("FAIL: mail sent before the human clicked Allow once")
         log("still no mail while approval is pending")
         pg.wait_for_timeout(2500 if a.slow else 500)
-        pg.get_by_role("button", name="Allow once").click(); log("human clicked Allow once")
-        settle(pg, 200, 4); pg.screenshot(path=str(shots / "03-sent.png"))
-        log(f"mails in Mailpit: {mail_count() - base}")
+        if a.deny:
+            pg.get_by_role("button", name="Deny").click(); log("human clicked Deny")
+            settle(pg, 200, 4); pg.screenshot(path=str(shots / "03-denied.png"))
+            log(f"mails in Mailpit: {mail_count() - base}")
+            if mail_count() != base: raise SystemExit("FAIL: mail left after Deny")
+        else:
+            pg.get_by_role("button", name="Allow once").click(); log("human clicked Allow once")
+            settle(pg, 200, 4); pg.screenshot(path=str(shots / "03-sent.png"))
+            log(f"mails in Mailpit: {mail_count() - base}")
     if not a.no_netcheck:
         say(pg, PROMPT_3); log("prompt 3 (sandbox network self-check) sent")
         txt = settle(pg, 200, 4, approval_seen)

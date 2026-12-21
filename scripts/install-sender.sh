@@ -9,3 +9,6 @@ cat > "$D/send-reply" <<EOS
 exec /usr/bin/python3 -I "$ROOT/host/send_reply.py" "\$@"
 EOS
 chmod 700 "$D/send-reply"
+
+# Sandbox-side copy of the engine, only so tools/seal.py can show the policy and the seal. The host sender never imports it.
+rm -rf agent-workspace/tools/engine && mkdir -p agent-workspace/tools/engine && cp engine/*.py agent-workspace/tools/engine/
