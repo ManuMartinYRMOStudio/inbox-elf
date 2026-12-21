@@ -1,0 +1,37 @@
+#!/bin/bash
+# Start everything the demo needs as plain processes (no launchd, no brew services). Stop with scripts/stop.sh.
+set -u
+cd "$(dirname "$0")/.." && . scripts/env.sh
+mkdir -p .state/logs .state/pids .state/mailpit
+scripts/install-sender.sh
+alive() { [ -f "$1" ] && kill -0 "$(cat "$1")" 2>/dev/null; }
+port_busy() { lsof -nP -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1; }
+
+# 1) Mailpit: local test mailbox (SMTP + web UI, loopback only)
+if ! alive .state/pids/mailpit.pid; then
+  port_busy $MAILPIT_SMTP_PORT && { echo "port $MAILPIT_SMTP_PORT busy"; exit 1; }
+  nohup .tools/bin/mailpit --listen 127.0.0.1:$MAILPIT_UI_PORT --smtp 127.0.0.1:$MAILPIT_SMTP_PORT \
+    --database .state/mailpit/mailpit.db --label "Inbox Elf test mailbox" > .state/logs/mailpit.log 2>&1 &
+  echo $! > .state/pids/mailpit.pid
+fi
+
+# 2) OpenShell gateway (local, mTLS, Docker driver)
+if ! alive .state/pids/openshell-gateway.pid; then
+  port_busy $OPENSHELL_GW_PORT && { echo "port $OPENSHELL_GW_PORT busy"; exit 1; }
+  export OPENSHELL_DB_URL="sqlite:$DEMO_ROOT/.state/openshell/openshell.db"
+  export DOCKER_HOST="unix://$HOME/.docker/run/docker.sock"
+  nohup openshell-gateway --config config/openshell-gateway.toml > .state/logs/openshell-gateway.log 2>&1 &
+  echo $! > .state/pids/openshell-gateway.pid
+  for i in $(seq 1 30); do openshell status >/dev/null 2>&1 && break; sleep 1; done
+fi
+openshell status 2>&1 | grep -E 'Status|Version' || { echo "OpenShell gateway not reachable"; exit 1; }
+
+# 3) OpenClaw gateway of the isolated profile (port 19789)
+if ! alive .state/pids/openclaw-gateway.pid; then
+  port_busy $OC_PORT && { echo "port $OC_PORT busy"; exit 1; }
+  nohup scripts/oc gateway run > .state/logs/openclaw-gateway.log 2>&1 &
+  echo $! > .state/pids/openclaw-gateway.pid
+  for i in $(seq 1 60); do curl -fsS -m 2 "http://127.0.0.1:$OC_PORT/health" >/dev/null 2>&1 && break; sleep 1; done
+fi
+echo "Mailpit UI : http://127.0.0.1:$MAILPIT_UI_PORT"
+echo "Control UI : http://127.0.0.1:$OC_PORT/#token=<contents of .state/gateway-token>"

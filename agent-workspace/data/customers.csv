@@ -1,0 +1,7 @@
+customer_id,company,contact_name,email,payment_terms,notes
+C-101,Alpine Gifts Ltd,Maria Lindqvist,maria.lindqvist@alpinegifts.example.com,net30,Regular wholesale customer since 2024
+C-102,Northern Lights Cafe,Tomas Okafor,tomas@northernlights-cafe.example.com,net30,Seasonal orders for the cafe shop
+C-103,Harbor Home Store,Priya Raman,priya.raman@harborhome.example.com,net30,Delivery slots must be booked 3 days ahead
+C-104,Birchwood Boutique,Daniel Weiss,daniel@birchwoodboutique.example.com,net14,Small boutique; fragile goods need extra padding
+C-105,Copperkettle Kitchens,Hannah Brooks,hannah.brooks@copperkettle.example.com,net30,Pays on time
+C-106,Lumen and Pine,Sofia Marin,sofia@lumenandpine.example.com,net30,Orders every December

@@ -1,0 +1,5 @@
+order_id,customer_id,order_date,status,delivery_date,carrier,tracking
+ORD-2031,C-104,2026-12-02,delivered,2026-12-09,NorthPost,NP-77102
+ORD-2038,C-106,2026-12-10,shipped,2026-12-21,NorthPost,NP-77421
+ORD-2043,C-103,2026-12-12,packed,2026-12-23,FrostFreight,pending
+ORD-2047,C-105,2026-12-14,delivered,2026-12-17,NorthPost,NP-77566

@@ -1,0 +1,18 @@
+#!/bin/bash
+# End-to-end demo from a clean state, headless:
+#   reset -> start services -> agent triages 8 emails into drafts -> human "yes" in the chat -> exec approval card ->
+#   Allow once -> replies land in Mailpit; then the OpenShell block tests. Everything stays on this Mac.
+# Flags: --record DIR (1080p video of the chat), --slow (human-speed typing), --no-blocktests
+set -u
+cd "$(dirname "$0")" && . scripts/env.sh
+REC=(); SLOW=(); BT=1
+while [ $# -gt 0 ]; do case "$1" in --record) REC=(--record "$2"); shift;; --slow) SLOW=(--slow);; --no-blocktests) BT=0;; esac; shift; done
+./start.sh || exit 1
+./reset.sh
+echo "== chat flow =="
+PLAYWRIGHT_BROWSERS_PATH="$DEMO_ROOT/.tools/browsers" .tools/venv/bin/python demo/drive_chat.py ${REC[@]+"${REC[@]}"} ${SLOW[@]+"${SLOW[@]}"} || { echo "DEMO FAILED"; exit 1; }
+N=$(curl -fsS "http://127.0.0.1:$MAILPIT_UI_PORT/api/v1/messages?limit=50" | python3 -I -c 'import sys,json;print(json.load(sys.stdin)["total"])')
+D=$(ls agent-workspace/drafts/draft-*.json | wc -l | tr -d ' ')
+echo; echo "RESULT: $D drafts written (8 emails) | $N replies in Mailpit (7 approved, 1 flagged and never sent)"
+echo "Mailpit: http://127.0.0.1:$MAILPIT_UI_PORT"
+[ "$BT" = 1 ] && { echo; ./scripts/block-tests.sh | sed -n '/OpenShell sandbox log/,$p'; }

@@ -1,0 +1,44 @@
+Server Status
+  Status: Connected
+  Version: 0.1.12
+Mailpit UI : http://127.0.0.1:18025
+Control UI : http://127.0.0.1:19789/#token=<redacted>
+== reset ==
+drafts cleared
+sent markers cleared
+Mailpit emptied
+workspace files restored from git
+WARNING: sandbox recreate failed
+== chat flow ==
+[  11.4s] new session
+[  12.1s] prompt 1 sent
+[  81.1s] triage finished: 8 drafts + summary written
+[  81.2s] mailbox still untouched (no mail before approval)
+[  81.9s] prompt 2 (human yes) sent
+[  86.0s] approval card visible
+[  86.0s] still no mail while approval is pending
+[  86.6s] human clicked Allow once
+[  93.8s] mails in Mailpit: 7
+
+RESULT: 8 drafts written (8 emails) | 7 replies in Mailpit (7 approved, 1 flagged and never sent)
+Mailpit: http://127.0.0.1:18025
+
+################ OpenShell sandbox log (denials) ################
+[1797715708] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED example.com [reason:policy_dns_ineligible]
+[1797715708] [sandbox] [WARN ] [openshell_supervisor_network::proxy] Denied staged transparent connection destination=198.18.0.2:443 reason=network connections not allowed by policy
+[1797715708] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(661) -> example.com:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797715708] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED exfil-collector.test [reason:policy_dns_ineligible]
+[1797715708] [sandbox] [WARN ] [openshell_supervisor_network::proxy] Denied staged transparent connection destination=198.18.0.3:443 reason=network connections not allowed by policy
+[1797715708] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(669) -> exfil-collector.test:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797715708] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED smtp.example.com [reason:policy_dns_ineligible]
+[1797715708] [sandbox] [WARN ] [openshell_supervisor_network::proxy] Denied staged transparent connection destination=198.18.0.4:25 reason=network connections not allowed by policy
+[1797715708] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/python3.12(676) -> smtp.example.com:25 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797715708] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED smtp.example.net [reason:policy_dns_ineligible]
+[1797715708] [sandbox] [WARN ] [openshell_supervisor_network::proxy] Denied staged transparent connection destination=198.18.0.5:587 reason=network connections not allowed by policy
+[1797715708] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/python3.12(682) -> smtp.example.net:587 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797715709] [sandbox] [WARN ] [openshell_supervisor_network::proxy] Denied staged transparent connection destination=93.184.216.34:443 reason=network connections not allowed by policy
+[1797715709] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/python3.12(688) -> 93.184.216.34:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+
+NOTE: file-system denials (tests 6-9) are enforced by the kernel (Landlock + Unix permissions) and return EACCES; this OpenShell version
+      emits OCSF log lines for network denials only. Test 6b proves Landlock: the file is world-readable (-rw-r--r--) yet cannot be opened.
+saved to evidence/block-tests-20261219-222828.txt

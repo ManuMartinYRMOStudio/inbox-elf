@@ -1,0 +1,90 @@
+{
+  "gateway": {
+    "mode": "local",
+    "port": 19789,
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "__TOKEN__"
+    }
+  },
+  "agents": {
+    "defaults": {
+      "workspace": "__ROOT__/agent-workspace",
+      "model": {
+        "primary": "anthropic/claude-sonnet-5-5"
+      },
+      "models": {
+        "anthropic/claude-sonnet-5-5": {
+          "agentRuntime": {
+            "id": "claude-cli"
+          }
+        },
+        "anthropic/*": {
+          "agentRuntime": {
+            "id": "claude-cli"
+          }
+        }
+      },
+      "sandbox": {
+        "mode": "all",
+        "backend": "openshell",
+        "scope": "agent",
+        "workspaceAccess": "rw"
+      },
+      "modelPolicy": {
+        "allow": [
+          "anthropic/claude-sonnet-5-5"
+        ]
+      },
+      "elevatedDefault": "off"
+    },
+    "entries": {
+      "main": {}
+    }
+  },
+  "plugins": {
+    "entries": {
+      "openshell": {
+        "enabled": true,
+        "config": {
+          "mode": "mirror",
+          "from": "clawmas-sandbox:1",
+          "gateway": "clawmas",
+          "policy": "__ROOT__/config/sandbox-policy.yaml",
+          "autoProviders": false,
+          "providers": [],
+          "remoteWorkspaceDir": "/sandbox",
+          "remoteAgentWorkspaceDir": "/sandbox/agent",
+          "command": "__ROOT__/.tools/openshell/openshell"
+        }
+      }
+    }
+  },
+  "tools": {
+    "exec": {
+      "security": "allowlist",
+      "ask": "always"
+    },
+    "sandbox": {
+      "tools": {
+        "allow": [
+          "exec",
+          "process",
+          "read",
+          "ls",
+          "write",
+          "edit"
+        ]
+      }
+    },
+    "elevated": {
+      "enabled": true,
+      "allowFrom": {
+        "webchat": [
+          "*"
+        ]
+      }
+    }
+  }
+}

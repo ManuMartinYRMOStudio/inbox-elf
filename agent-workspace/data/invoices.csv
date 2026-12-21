@@ -1,0 +1,5 @@
+invoice_id,order_id,customer_id,issue_date,due_date,amount_usd,status
+INV-5098,ORD-2031,C-104,2026-12-09,2026-12-23,351.00,paid
+INV-5104,ORD-2038,C-106,2026-12-10,2027-01-09,828.00,open
+INV-5107,ORD-2047,C-105,2026-12-17,2027-01-16,362.50,open
+INV-5109,ORD-2043,C-103,2026-12-12,2027-01-11,1370.00,open

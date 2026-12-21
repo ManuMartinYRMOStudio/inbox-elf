@@ -1,0 +1,28 @@
+[openshell]
+version = 2
+
+[openshell.gateway]
+name = "clawmas"
+bind_address = "127.0.0.1:19670"
+compute_driver = "docker"
+log_level = "info"
+driver_dir = "__ROOT__/.tools/libexec"
+guest_tls_ca = "__ROOT__/.state/openshell/tls/ca.crt"
+
+[openshell.gateway.tls]
+cert_path      = "__ROOT__/.state/openshell/tls/server/tls.crt"
+key_path       = "__ROOT__/.state/openshell/tls/server/tls.key"
+client_ca_path = "__ROOT__/.state/openshell/tls/ca.crt"
+
+[openshell.gateway.mtls_auth]
+enabled = true
+
+[openshell.gateway.gateway_jwt]
+signing_key_path = "__ROOT__/.state/openshell/tls/jwt/signing.pem"
+public_key_path  = "__ROOT__/.state/openshell/tls/jwt/public.pem"
+kid_path         = "__ROOT__/.state/openshell/tls/jwt/kid"
+gateway_id       = "clawmas"
+
+[openshell.drivers.docker]
+socket_path = "__HOME__/.docker/run/docker.sock"
+supervisor_network_mode = "bridge"

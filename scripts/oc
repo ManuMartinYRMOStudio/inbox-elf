@@ -1,0 +1,35 @@
+#!/bin/bash
+# Safe wrapper: every OpenClaw command runs against the isolated "clawmas" profile only.
+# It scrubs inherited OPENCLAW_* variables (a parent shell may point at another instance),
+# pins state/config/port to the demo profile, and refuses anything that could touch ~/.openclaw.
+set -eu
+DEMO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+. "$DEMO_ROOT/scripts/env.sh"
+OC_STATE="$HOME/.openclaw-$OC_PROFILE"
+OC_BIN="${OC_BIN:-$(command -v openclaw || true)}"     # the installed OpenClaw CLI (only ever run with the demo profile)
+[ -x "$OC_BIN" ] || { echo "oc: openclaw CLI not found (set OC_BIN)" >&2; exit 4; }
+
+for a in "$@"; do
+  case "$a" in
+    --port|--port=*) echo "oc: refusing '$a' (port is pinned)" >&2; exit 2;;
+    --force) [ "${1:-}" = gateway ] && { echo "oc: refusing 'gateway --force' (could kill another instance)" >&2; exit 2; };;
+    --profile|--profile=*|--dev|--state-dir*|--config*) echo "oc: refusing '$a' (profile is pinned to $OC_PROFILE)" >&2; exit 2;;
+  esac
+done
+# Never allow service management from this wrapper (no launchd services allowed for the demo).
+case "${1:-}" in
+  gateway) case "${2:-}" in install|uninstall|restart|stop|start) echo "oc: 'gateway $2' is disabled; use scripts/start.sh / stop.sh" >&2; exit 2;; esac;;
+  update|daemon) echo "oc: '$1' is disabled in the demo wrapper" >&2; exit 2;;
+esac
+
+# clean environment: drop every OPENCLAW_*, then pin ours
+while IFS='=' read -r k _; do case "$k" in OPENCLAW_*) unset "$k";; esac; done < <(env)
+export OPENCLAW_STATE_DIR="$OC_STATE"
+export OPENCLAW_CONFIG_PATH="$OC_STATE/openclaw.json"
+export OPENCLAW_GATEWAY_PORT="$OC_PORT"
+export TMPDIR="$DEMO_ROOT/.state/tmp"; mkdir -p "$TMPDIR"
+export TMP="$TMPDIR" TEMP="$TMPDIR"
+
+case "$OC_STATE" in "$HOME/.openclaw"|"$HOME/.openclaw/"*) echo "oc: state dir resolves to production, abort" >&2; exit 3;; esac
+[ "$OC_PORT" = "18789" ] && { echo "oc: port 18789 is production, abort" >&2; exit 3; }
+exec "$OC_BIN" --profile "$OC_PROFILE" "$@"
