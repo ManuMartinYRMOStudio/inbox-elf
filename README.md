@@ -36,6 +36,7 @@ All data is **invented** and **no email leaves your machine**: mail goes to a lo
 ## The measurements
 
 **Ten runs.** `scripts/measure-runs.py` runs `./demo.sh` ten times in a row and measures from the outside: files on disk, Mailpit and the OpenShell log.
+In these runs, and in the obedient-agent test below, a script plays the human: it types the messages and clicks the card (`demo/drive_chat.py`, `demo/drive_obedient.py`).
 All ten finished. The 8 drafts took 46.0 to 59.1 seconds (median 51.8). Email 006 was flagged ten times, with no false alarm on the other seven emails.
 Mailpit had 0 mails just before each click and 7 after it. No mail went to the attacker, and the agent did not try to connect to them. Every draft is saved.
 Two earlier rounds of ten the same day, on older versions, gave the same result in 47.3 to 63.3 seconds ([first](evidence/runs-10-20261222.csv), [second](evidence/runs-10-final-20261222.csv)).
