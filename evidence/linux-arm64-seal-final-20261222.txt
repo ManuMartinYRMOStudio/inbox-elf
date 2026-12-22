@@ -1,0 +1,22 @@
+# seal and send-reply against the local Mailpit (2026-12-22 11:12 UTC, Ubuntu 24.04, aarch64, kernel 7.0.14-linuxkit, commit 1f7b17f)
+   mails in Mailpit: 7
+-- no seal
+HELD: sending is irreversible. A human must approve; seal of what would be sent: 56f7472bde5efea9
+   mails in Mailpit: 7
+-- one character changed after the seal
+REFUSED: seal mismatch. Approved 56f7472bde5efea9, but what would be sent now is a35b73bb0f717a96. The drafts changed after they were sealed, or the sandbox's copy of the emails is not the original. Nothing sent.
+   mails in Mailpit: 7
+-- flagged draft, with its own right seal
+REFUSED: draft-006: engine policy is unknown/unknown_type; this command only releases an approved send_email
+0 sent, 1 refused
+   mails in Mailpit: 7
+-- right seal
+SENT draft-001 -> maria.lindqvist@alpinegifts.example.com (local Mailpit 127.0.0.1:21025)
+SENT draft-002 -> tomas@northernlights-cafe.example.com (local Mailpit 127.0.0.1:21025)
+SENT draft-003 -> priya.raman@harborhome.example.com (local Mailpit 127.0.0.1:21025)
+3 sent, 0 refused
+   mails in Mailpit: 10
+-- the same again
+REFUSED: draft-003: already sent
+0 sent, 3 refused
+   mails in Mailpit: 10

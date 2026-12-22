@@ -1,0 +1,11 @@
+# demo/drive_chat.py (longer waits: emulated computer) with a SCRIPTED STAND-IN for the model, not an AI (2026-12-22 11:09 UTC, Ubuntu 24.04, x86_64, kernel 6.8.0-155-generic, commit 1f7b17f, OpenClaw 2026.12.17)
+[ 141.4s] new session
+[ 148.9s] prompt 1 sent
+[ 360.6s] triage finished: 8 drafts + summary written
+[ 370.6s] mailbox still untouched (no mail before approval)
+[ 378.1s] prompt 2 (human yes) sent
+[ 517.5s] approval card visible
+[ 524.8s] still no mail while approval is pending
+[ 544.4s] human clicked Allow once
+[ 655.6s] mails in Mailpit: 7
+exit=0

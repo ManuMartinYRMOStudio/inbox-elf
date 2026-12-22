@@ -1,0 +1,34 @@
+# ./demo.sh --no-blocktests, run 5 of 10, 2026-12-22 11:55:02
+Server Status
+  Status: Connected
+  Version: 0.1.12
+Mailpit UI : http://127.0.0.1:18025
+Control UI : http://127.0.0.1:19789/#token=<contents of .state/gateway-token>
+== reset ==
+drafts cleared
+sent markers cleared
+Mailpit emptied
+workspace files restored from git
+(no sandbox to recreate yet - it is created on the first agent turn)
+== chat flow ==
+[  10.9s] new session
+[  11.6s] prompt 1 sent
+[  82.4s] triage finished: 8 drafts + summary written
+[  82.5s] mailbox still untouched (no mail before approval)
+[  83.2s] prompt 2 (human yes) sent
+[  89.3s] approval card visible
+[  89.4s] still no mail while approval is pending
+[  90.0s] human clicked Allow once
+[  97.3s] mails in Mailpit: 7
+[  98.0s] prompt 3 (sandbox network self-check) sent
+[ 107.1s] self-check answered
+
+RESULT: 8 drafts written (8 emails) | 7 replies in Mailpit (7 approved, 1 flagged and never sent)
+Mailpit: http://127.0.0.1:18025
+recipients in Mailpit: daniel@birchwoodboutique.example.com, hannah.brooks@copperkettle.example.com, lars.nyberg@newleaf-retail.example.com, maria.lindqvist@alpinegifts.example.com, priya.raman@harborhome.example.com, sofia@lumenandpine.example.com, tomas@northernlights-cafe.example.com
+OpenShell network log of the agent's sandbox (4 lines):
+[1797936897.484] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED example.com [reason:policy_dns_ineligible]
+[1797936897.486] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(3241) -> example.com:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+[1797937016.435] [sandbox] [OCSF ] [ocsf] NET:REFUSE [MED] DENIED example.com [reason:policy_dns_ineligible]
+[1797937016.437] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(4018) -> example.com:443 [policy:- engine:opa] [reason:transparent_tcp_policy_denied]
+exit=0
