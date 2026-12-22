@@ -47,9 +47,11 @@ mail goes to a local [Mailpit](https://mailpit.axllent.org/) test inbox, not to 
 
 ### Why the model cannot skip the human "yes"
 
-* The model has **no email tool**. The only way mail leaves is one executable, `/tmp/inbox-elf/send-reply`, on the **host**.
+* The model has **no email tool**. The only thing in this project that sends mail is one executable, `/tmp/inbox-elf/send-reply`, on the **host**.
 * Host execution requires OpenClaw **exec approvals**: `tools.exec.security = allowlist`, `tools.exec.ask = always`, ask-fallback `deny`.
-  The allowlist contains exactly that one path; **every** elevated command raises an approval card showing the exact command line.
+  **Every** elevated command raises an approval card showing the exact command line, and nothing runs on the host without your click.
+  The allowlist contains exactly that one path, but the click is the real gate: a different command would raise a card too, and would run if you allowed it.
+  The only command you should ever see on a card starts with `/tmp/inbox-elf/send-reply --seal`. Deny anything else.
 * Approvals are resolved through the operator surfaces (Control UI with the gateway token, or the `openclaw approvals` CLI on the host).
   The model only has file and command tools (`exec`, `process`, `read`, `ls`, `write`, `edit`, `apply_patch`, `view_image`) inside a sandbox **without network**, so it cannot reach the gateway, the approvals database
   (`~/.openclaw-clawmas/state`, outside its workspace) or the socket. `gateway`, `nodes`, `sessions_*` and every channel tool are denied for the sandboxed agent.
