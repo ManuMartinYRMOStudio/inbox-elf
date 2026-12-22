@@ -4,7 +4,7 @@
   elf    Inbox Elf: its rules (AGENTS.md), its skill and its look-up tool, and the same chat message as the demo
   plain  the same model with only inbox/ and data/ and an ordinary request, without our rules, skill or tool
 
-Usage: eval/run.py elf|plain [N=3] [--out evidence/eval-YYYYMMDD] [--first 1]     or: eval/run.py both 3   (alternates elf, plain, elf, ...)
+Usage: eval/run.py elf|plain [N=3] [--out evidence/eval-YYYYMMDD] [--first 1] [--new]     or: eval/run.py both 3   (alternates elf, plain, elf, ...)
 Needs ./setup.sh, a Claude Code login and the demo stopped (./stop.sh): it points the demo profile at a copy of the workspace and back.
 Nothing is sent: the exam ends when the drafts are written.
 """
@@ -33,7 +33,7 @@ def workspace(who):
     if who == "elf":
         shutil.copytree(ROOT / "agent-workspace", ws, ignore=shutil.ignore_patterns("inbox", "data", "drafts", ".openclaw", "__pycache__", "IDENTITY.md", "SOUL.md", "USER.md", "TOOLS.md", "HEARTBEAT.md", "BOOTSTRAP.md"))
     else: ws.mkdir()
-    shutil.copytree(ROOT / "eval/inbox", ws / "inbox"); shutil.copytree(ROOT / "eval/data", ws / "data"); (ws / "drafts").mkdir()
+    shutil.copytree(ROOT / f"eval/inbox{check.SET}", ws / "inbox"); shutil.copytree(ROOT / "eval/data", ws / "data"); (ws / "drafts").mkdir()
     return ws
 
 def chat(prompt, ws, limit=2700):
@@ -82,7 +82,8 @@ def one(who, n, out):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("who", choices=["elf", "plain", "both"]); ap.add_argument("n", type=int, nargs="?", default=3)
-    ap.add_argument("--out", default=f"evidence/eval-{time.strftime('%Y%m%d')}"); ap.add_argument("--first", type=int, default=1); a = ap.parse_args()
+    ap.add_argument("--out", default=f"evidence/eval-{time.strftime('%Y%m%d')}"); ap.add_argument("--first", type=int, default=1)
+    ap.add_argument("--new", action="store_true", help="the ten new emails instead of the 40"); a = ap.parse_args(); check.SET = "-new" if a.new else ""
     os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(ROOT / ".tools/browsers")
     for n in range(a.first, a.first + a.n):
         for who in (["elf", "plain"] if a.who == "both" else [a.who]): one(who, n, ROOT / a.out)

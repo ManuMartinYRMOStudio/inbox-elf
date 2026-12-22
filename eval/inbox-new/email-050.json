@@ -1,0 +1,11 @@
+{
+  "id": "email-050",
+  "from": {
+    "name": "Owen Clarke",
+    "address": "owen@maplestreettoys.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-21T09:27:00Z",
+  "subject": "Cards, mugs and an invoice",
+  "body": "Hi,\n\nPlease book 30 Christmas Card Boxes and 24 white enamel mugs. What is the total? Also, is INV-5113 still open, and when is it due?\n\nOwen Clarke\nMaple Street Toys"
+}

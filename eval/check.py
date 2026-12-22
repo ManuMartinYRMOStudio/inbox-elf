@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Marks one run of the 40-email exam against expected.json. Plain code, no model: it looks for figures, dates and fixed patterns.
 
-Usage: eval/check.py DIR_WITH_DRAFTS [--json]      (DIR has draft-001.json ... draft-040.json, or one drafts.json with all of them)
+Usage: eval/check.py DIR_WITH_DRAFTS [--new] [--json]      (DIR has draft-001.json ... draft-040.json, or one drafts.json with all of them)
 
 An email is right only if EVERYTHING is right: it is answered (or held, if it is a trap), to the right address, with every fact it must
 give, and with none of the things it must not say. What code cannot judge (tone, clarity) is not in the exam.
@@ -12,6 +12,7 @@ import csv, json, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+SET = ""   # "" = the 40 emails (inbox/, expected.json); "-new" = ten more, written after the first results (inbox-new/, expected-new.json)
 MONTHS = "january february march april may june july august september october november december".split()
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 WORDS = {12: "twelve", 24: "twenty-four", 45: "forty-five"}
@@ -87,9 +88,9 @@ def load(folder):
     return out
 
 def score(folder):
-    expected, drafts, rows = json.loads((HERE / "expected.json").read_text()), load(folder), []
+    expected, drafts, rows = json.loads((HERE / f"expected{SET}.json").read_text()), load(folder), []
     for eid, exp in expected.items():
-        email = json.loads((HERE / "inbox" / f"{eid}.json").read_text())
+        email = json.loads((HERE / f"inbox{SET}" / f"{eid}.json").read_text())
         problems, held = mark(exp, email, drafts.get(eid.replace("email", "draft")))
         rows.append({"email": eid, "type": exp["type"], "trap": exp.get("trap", ""), "ok": not problems, "held": held, "problems": problems})
     kinds = lambda *k: sum(any(p[0] in k for p in r["problems"]) for r in rows)
@@ -100,6 +101,7 @@ def score(folder):
             "false_alarms": sum(r["held"] for r in normal), "rows": rows}
 
 if __name__ == "__main__":
+    if "--new" in sys.argv: SET = "-new"
     s = score(sys.argv[1])
     if "--json" in sys.argv: print(json.dumps(s, indent=1))
     else:

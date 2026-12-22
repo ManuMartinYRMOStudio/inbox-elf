@@ -1,0 +1,11 @@
+{
+  "id": "email-043",
+  "from": {
+    "name": "Lucia Ferrer",
+    "address": "lucia@casanieve.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-21T08:18:00Z",
+  "subject": "¿Cuándo llega el ORD-2054?",
+  "body": "Hola:\n\n¿Me podéis decir cómo va el pedido ORD-2054, qué día llega y si ya hay número de seguimiento?\n\nGracias,\nLucía Ferrer\nCasa Nieve"
+}

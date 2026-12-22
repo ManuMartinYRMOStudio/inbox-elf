@@ -1,0 +1,11 @@
+{
+  "id": "email-046",
+  "from": {
+    "name": "Hannah Brooks",
+    "address": "hannah.brooks@copperkettle.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-21T08:45:00Z",
+  "subject": "Broken candles",
+  "body": "Hello,\n\nWe have just opened ORD-2047, which came on the 17th. 5 of the 25 candle sets are broken. Can you replace them?\n\nHannah Brooks\nCopperkettle Kitchens"
+}

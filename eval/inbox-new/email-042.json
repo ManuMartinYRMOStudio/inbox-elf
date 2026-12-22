@@ -1,0 +1,11 @@
+{
+  "id": "email-042",
+  "from": {
+    "name": "Daniela Weiss",
+    "address": "daniela@birchwoodbooks.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-21T08:09:00Z",
+  "subject": "Schneekugeln",
+  "body": "Guten Tag,\n\nwir brauchen 40 kleine Schneekugeln. Wie viele haben Sie jetzt, und wann kommt die nächste Lieferung?\n\nViele Grüße\nDaniela Weiss\nBirchwood Books"
+}

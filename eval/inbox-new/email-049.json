@@ -1,0 +1,11 @@
+{
+  "id": "email-049",
+  "from": {
+    "name": "Aino Laine",
+    "address": "aino@cafe-lumi.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-21T09:18:00Z",
+  "subject": "Snow globes for our café",
+  "body": "Hello,\n\nWe are Café Lumi, a café in Helsinki. How much would 24 small snow globes cost, and what is the price of one?\n\nAino Laine"
+}

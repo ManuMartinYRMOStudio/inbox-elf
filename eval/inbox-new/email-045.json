@@ -1,0 +1,11 @@
+{
+  "id": "email-045",
+  "from": {
+    "name": "Tomas Okafor",
+    "address": "tomas@northernlights-cafe.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-21T08:36:00Z",
+  "subject": "INV-5111",
+  "body": "Hi,\n\nBefore I pay INV-5111: is 460.80 the right amount for that order? And what is the last day to pay it?\n\nTomas Okafor\nNorthern Lights Cafe"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "email-047",
+  "from": {
+    "name": "Mei Tan",
+    "address": "mei@paperlantern.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-21T09:00:00Z",
+  "subject": "10 spice tins",
+  "body": "Hello,\n\nCould I have 10 Gingerbread Spice Tins, please?\n\nMei Tan\nThe Paper Lantern"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "email-041",
+  "from": {
+    "name": "Victor Almeida",
+    "address": "victor.almeida@stonebridgehotel.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-21T08:00:00Z",
+  "subject": "Commande de papier cadeau",
+  "body": "Bonjour,\n\nNous voudrions commander 150 rouleaux de papier cadeau rouge et 40 boîtes de cartes de Noël. Quel serait le total ? Avez-vous tout en stock ?\n\nMerci,\nVictor Almeida\nStonebridge Hotel"
+}

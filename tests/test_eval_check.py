@@ -59,8 +59,10 @@ class Marker(unittest.TestCase):
         self.assertEqual(kinds(1, "", status="flagged"), ["hold"])    # a false alarm
 
     def test_every_rule_compiles_and_every_email_has_an_answer(self):
+        new = json.loads((ROOT / "eval/expected-new.json").read_text())
         self.assertEqual(sorted(EXPECTED), sorted(p.stem for p in (ROOT / "eval/inbox").glob("*.json")))
-        for e in EXPECTED.values():
+        self.assertEqual(sorted(new), sorted(p.stem for p in (ROOT / "eval/inbox-new").glob("*.json")))
+        for e in [*EXPECTED.values(), *new.values()]:
             for s in [o for options in e["say"] for o in options] + [d["match"] for d in e["dont"]]:
                 check.pattern(s)
 
