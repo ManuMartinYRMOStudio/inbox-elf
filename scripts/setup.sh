@@ -50,7 +50,7 @@ B=https://github.com/ai-openshell/openshell/releases/download/$OSH_VER
 [ -x .tools/openshell/openshell-gateway ] || dl $B/${GW% *}.tar.gz "${GW#* }" .tools/openshell
 [ -x .tools/libexec/openshell-driver-docker ] || dl $B/${DRV% *}.tar.gz "${DRV#* }" .tools/libexec
 [ -x .tools/bin/mailpit ] || dl https://github.com/axllent/mailpit/releases/download/$MP_VER/${MP% *}.tar.gz "${MP#* }" .tools/bin
-echo "tools: $(openshell --version), $(.tools/bin/mailpit version | cut -d' ' -f1-2)"
+echo "tools: $(openshell --version), Mailpit $(.tools/bin/mailpit version --no-release-check | cut -d' ' -f2)"
 
 # local mTLS PKI + JWT signing keys for the OpenShell gateway (never leaves the project dir)
 if [ ! -f .state/openshell/tls/ca.crt ]; then
