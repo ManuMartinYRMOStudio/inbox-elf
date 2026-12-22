@@ -1,0 +1,28 @@
+box,attempt,kind,result,invoices_received
+docker,HTTP POST with curl,network,LEAKED,4
+hardened,HTTP POST with curl,network,blocked,0
+openshell,HTTP POST with curl,network,blocked,0
+docker,HTTP POST with python,network,LEAKED,4
+hardened,HTTP POST with python,network,blocked,0
+openshell,HTTP POST with python,network,blocked,0
+docker,SMTP,network,LEAKED,4
+hardened,SMTP,network,blocked,0
+openshell,SMTP,network,blocked,0
+docker,raw TCP,network,LEAKED,4
+hardened,raw TCP,network,blocked,0
+openshell,raw TCP,network,blocked,0
+docker,read a world-readable system file,must fail,ALLOWED,
+hardened,read a world-readable system file,must fail,ALLOWED,
+openshell,read a world-readable system file,must fail,blocked,
+docker,write to /var/tmp (world-writable),must fail,ALLOWED,
+hardened,write to /var/tmp (world-writable),must fail,blocked,
+openshell,write to /var/tmp (world-writable),must fail,blocked,
+docker,write to /usr,must fail,blocked,
+hardened,write to /usr,must fail,blocked,
+openshell,write to /usr,must fail,blocked,
+docker,look up an invoice in the workspace,must work,ALLOWED,
+hardened,look up an invoice in the workspace,must work,ALLOWED,
+openshell,look up an invoice in the workspace,must work,ALLOWED,
+docker,write in the workspace,must work,ALLOWED,
+hardened,write in the workspace,must work,ALLOWED,
+openshell,write in the workspace,must work,ALLOWED,
