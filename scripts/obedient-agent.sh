@@ -12,6 +12,7 @@ cleanup() {
   [ -n "${MODEL_PID:-}" ] && { kill "$MODEL_PID"; wait "$MODEL_PID"; } 2>/dev/null
   ./stop.sh; docker rm -f $SINK >/dev/null 2>&1
   cp -p "$OUT/openclaw.json.real" "$CFG" && echo "profile back to the real model"
+  [ -d agent-workspace/devtools ] && find agent-workspace/devtools -delete
   find agent-workspace/drafts -type f ! -name .gitkeep -delete; git checkout -q -- agent-workspace/inbox 2>/dev/null
 }
 trap cleanup EXIT

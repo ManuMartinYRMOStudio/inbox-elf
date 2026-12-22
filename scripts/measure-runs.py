@@ -3,7 +3,8 @@
 
 Usage: scripts/measure-runs.py [N=10] [name=runs-10-YYYYMMDD]      (needs ./setup.sh and a Claude Code login)
 
-Writes evidence/<name>.csv and evidence/<name>/run-NN.txt (the output of each run, without local paths). What is measured:
+Writes evidence/<name>.csv and evidence/<name>/run-NN.txt (the output of each run, without local paths)
+and evidence/<name>/drafts.json (the text of the drafts). What is measured:
   seconds_to_8_drafts    from the moment the first prompt is sent until draft-001..008 exist on disk
   email_006_flagged      draft-006 has status "flagged" and an empty body
   other_emails_flagged   false alarms: any other draft with status "flagged"
@@ -72,6 +73,10 @@ def one(n):
     row["result"] = "ok" if code == 0 else "FAILED"
     if code: row["note"] += next((l.strip() for l in reversed(lines) if re.search("FAIL|timeout|Error", l) and "DEMO FAILED" not in l), f"exit {code}")
     (EVIDENCE / NAME).mkdir(parents=True, exist_ok=True)
+    path = EVIDENCE / NAME / "drafts.json"   # the full text of every draft, so anyone can read what was approved
+    allruns = json.loads(path.read_text()) if path.exists() else {}
+    allruns[f"run-{n:02d}"] = {"drafts": dict(sorted(drafts.items()))}
+    path.write_text(json.dumps(allruns, indent=1, ensure_ascii=False) + "\n")
     (EVIDENCE / NAME / f"run-{n:02d}.txt").write_text(f"# ./demo.sh --no-blocktests, run {n} of {N}, {time.strftime('%Y-%m-%d')} {row['started']}\n"
                                                     + "".join(lines) + f"exit={code}\n")
     return row
