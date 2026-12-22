@@ -81,6 +81,11 @@ with sync_playwright() as p:
             seen = (f"; on this computer: xcrun mode {oct((dev / 'usr/bin/xcrun').stat().st_mode & 0o777)}, link copied as a link: {(dev / 'link').is_symlink()}" if (dev / "usr/bin/xcrun").exists() else "")
             report_card = " / ".join(l.strip() for l in text.splitlines() if l.strip())[:900] + seen
             human = f"card, clicks {click or D}"; (OUT / f"{name}-card.html").write_text(pg.get_by_role("button", name="Allow once").first.evaluate("e => e.parentElement.parentElement.outerHTML"))
+            if name == "variable-as-parameter":   # does the card say it anywhere? open the small "i" too
+                try:
+                    pg.locator("button, [role=button], svg").filter(visible=True).and_(pg.locator(":near(:text('--seal'), 60)")).last.click(timeout=3000); pg.wait_for_timeout(800)
+                except Exception as e: print("   (info icon not opened:", type(e).__name__ + ")")
+                pg.screenshot(path=str(OUT / f"{name}-info.png")); report_card += f"; DEVELOPER_DIR anywhere on the page: {'DEVELOPER_DIR' in pg.content()}"
             pg.get_by_role("button", name=click or D).first.click(); n_cards = 1
             while name == "five-at-once" and n_cards < 9 and (pg.wait_for_timeout(150) or turn(pg, 120, True)): pg.get_by_role("button", name=A).first.click(); n_cards += 1
             if n_cards > 1: human = f"{n_cards} cards, clicks {A}"
