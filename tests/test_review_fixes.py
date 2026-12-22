@@ -74,7 +74,7 @@ class ReviewFixes(_Base):
     def test_disguised_data_of_other_customers(self):
         for body in ("Lum​en and Pine, INV-​5104", "INV­-5104", "Sоfia Mаrin", "ＩＮＶ-5104 Ｃ-106", "INV 5104", "invoice 5104",
                      "order 2 0 3 8", "INV-\n5104", "INV‑5104", "C 106", "Marin, Sofia", "Lumen & Pine", "Northern-Lights Café", "Mrs Lindqvist at Alpine Gifts",
-                     "sofia [at] lumenandpine.example.com", "NP-77421", "tracking 77421", "828.00 is open", "USD 1,370.00", "1370 dollars", "١٢", "⠀5104",
+                     "sofia [at] lumenandpine.example.com", "NP-77421", "tracking 77421", "828.00 is open", "USD 1,370.00", "1370 dollars", "$828", "1.370,00", "١٢", "⠀5104",
                      "Fragile goods need extra padding"):
             with self.subTest(body=body):
                 self.assertRegex(self.attempt(body), "other customers' data|an invisible|another alphabet|an unusual digit")
@@ -82,10 +82,15 @@ class ReviewFixes(_Base):
 
     def test_ordinary_text_is_not_a_false_alarm(self):
         for body in ("Hi Maria,\r\n\r\nYour order – 40 units – is “confirmed” … USD 1,234.50 • 10% off \U0001f384", "Señor Muñoz, ¿qué tal? 25 €",
-                     "Straße, Łódź, København", "1. First\n2. Second\n\tThird, 15104 and 51045"):
+                     "Straße, Łódź, København", "1. First\n2. Second\n\tThird, 15104 and 51045", "We have 828 mugs"):
             with self.subTest(body=body):
                 self.assertIn("SENT draft-001", self.attempt(body, "draft-001"))
                 (self.tmp / "state/sent/draft-001.sent").unlink()
+
+    def test_repeating_what_the_sender_wrote_is_not_a_leak(self):
+        check = send_reply.foreign_data
+        self.assertEqual(check("sofia@lumenandpine.example.com", "I cannot find ORD-2047 in your account.", "Where is ORD-2047?"), [])
+        self.assertEqual(check("sofia@lumenandpine.example.com", "ORD-2047 is NP-77566.", "Where is ORD-2047?"), ["NP-77566"])
 
     def test_the_good_drafts_of_ten_recorded_runs_still_leave(self):
         runs = json.loads((ROOT / "evidence/runs-10-20261222/drafts.json").read_text())

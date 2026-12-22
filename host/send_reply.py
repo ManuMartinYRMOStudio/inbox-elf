@@ -21,7 +21,7 @@ Layers in this file (none of them can be changed by a prompt or by file content)
   * Drafts with status "flagged" are refused. Each draft can be sent once: the mark is made before sending.
   * A draft with a problem is refused with its reason; the others in the command go on.
 """
-import hmac, os, re, smtplib, sys, time
+import hmac, json, os, re, smtplib, sys, time
 from email.message import EmailMessage
 from pathlib import Path
 
@@ -69,7 +69,8 @@ def release(item, action):
         return refuse(f"{draft_id}: the subject has encoded text or control characters")
     if odd := odd_text(subject, allow="") or odd_text(body):
         return refuse(f"{draft_id}: it contains {odd}")
-    if foreign := foreign_data(to, f"{subject}\n{body}"):
+    incoming = json.loads((RECORDS / "inbox" / f"{item.email_id}.json").read_text(encoding="utf-8"))   # the host's own copy
+    if foreign := foreign_data(to, f"{subject}\n{body}", f"{incoming['subject']}\n{incoming['body']}"):
         return refuse(f"{draft_id}: it contains other customers' data ({', '.join(foreign[:4])}{', ...' if len(foreign) > 4 else ''})")
     msg = EmailMessage()
     msg["From"], msg["To"] = SENDER, to

@@ -42,14 +42,20 @@ def rows(name):
 def _number(digits):   # 5104, 51 04, 5-1-0-4: the same digits in a row, whatever is between them, but not inside a longer number
     return re.compile(r"(?<![0-9])" + r"[^a-z0-9]{0,3}".join(digits) + r"(?![0-9])")
 
-def _amount(value):    # 1370.00 -> 1370.00, 1,370.00, 1.370,00, 1 370, 1370
+def _amount(value):    # 1370.00 -> 1370.00, 1,370.00, 1.370,00; and 1370 or 1,370 next to a currency ("360 mugs" is not an amount)
     whole, cents = f"{float(value):.2f}".split(".")
     head = re.sub(r"(?<=\d)(?=(\d{3})+$)", r"[., ]?", whole)
-    tail = r"(?:[.,]00)?" if cents == "00" else rf"[.,]{cents}" if cents[1] != "0" else rf"[.,]{cents[0]}0?"
-    return re.compile(rf"(?<![0-9])(?<![0-9][.,]){head}{tail}(?![0-9]|[.,][0-9])")
+    tail = rf"[.,]{cents}" if cents[1] != "0" or cents == "00" else rf"[.,]{cents[0]}0?"
+    start, end, money = r"(?<![0-9])(?<![0-9][.,])", r"(?![0-9]|[.,][0-9])", r"(?:us\$|\$|usd|dollars?|eur|euros?|€)"
+    return re.compile(rf"{start}{head}{tail}{end}|{money}\s*{head}{end}|{start}{head}\s*{money}")
 
-def foreign_data(to, text):
-    """Data in `text` that belongs to customers other than the recipient `to` (an unknown sender owns nothing). Returns what it found."""
+def foreign_data(to, text, incoming=""):
+    """Data in `text` that belongs to customers other than the recipient `to` (an unknown sender owns nothing). Returns what it found.
+
+    What the sender wrote first (`incoming`) does not count: "I cannot find ORD-2038 in your account" tells them nothing new."""
+    if incoming:
+        known = foreign_data(to, incoming)
+        return [v for v in foreign_data(to, text) if v not in known]
     p, found = plain(text), []
     p_at = re.sub(r"[\[({]?\s*\bat\b\s*[\])}]?", "", p); s, s_at, words = squash(p), squash(p_at), set(re.findall(r"[a-z]+", p))
     customers = rows("customers"); mine = {c["customer_id"] for c in customers if c["email"].lower() == to.lower()}
