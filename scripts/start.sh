@@ -3,6 +3,9 @@
 set -u
 cd "$(dirname "$0")/.." && . scripts/env.sh
 mkdir -p .state/logs .state/pids .state/mailpit
+# The OpenShell plugin refuses a policy file that others could write, or that sits in a folder others could write. With Ubuntu's default
+# umask (002) every git clone is like that, so the profile uses a private copy, refreshed on every start.
+install -m 600 config/sandbox-policy.yaml "$HOME/.openclaw-$OC_PROFILE/sandbox-policy.yaml" || { echo "run ./setup.sh first"; exit 1; }
 scripts/install-sender.sh || exit 1
 alive() { [ -f "$1" ] && kill -0 "$(cat "$1")" 2>/dev/null; }
 port_busy() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }   # bash built-in: no lsof needed

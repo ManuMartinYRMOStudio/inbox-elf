@@ -51,7 +51,7 @@
           "mode": "mirror",
           "from": "clawmas-sandbox:1",
           "gateway": "clawmas",
-          "policy": "__ROOT__/config/sandbox-policy.yaml",
+          "policy": "__OC_STATE__/sandbox-policy.yaml",
           "autoProviders": false,
           "providers": [],
           "remoteWorkspaceDir": "/sandbox",

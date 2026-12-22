@@ -94,7 +94,7 @@ OC_STATE="$HOME/.openclaw-$OC_PROFILE"
 # (the profile is the demo's own; the one in ~/.openclaw is never read or written).
 mkdir -p "$OC_STATE" && chmod 700 "$OC_STATE"
 [ -f .state/gateway-token ] || { openssl rand -hex 24 > .state/gateway-token; chmod 600 .state/gateway-token; }   # local gateway auth only
-sed "s#__ROOT__#$DEMO_ROOT#g; s#__TOKEN__#$(cat .state/gateway-token)#g; s#__OC_PORT__#$OC_PORT#g" config/openclaw-profile.template.json > "$OC_STATE/openclaw.json"
+sed "s#__ROOT__#$DEMO_ROOT#g; s#__TOKEN__#$(cat .state/gateway-token)#g; s#__OC_PORT__#$OC_PORT#g; s#__OC_STATE__#$OC_STATE#g" config/openclaw-profile.template.json > "$OC_STATE/openclaw.json"
 chmod 600 "$OC_STATE/openclaw.json"
 scripts/oc plugins inspect openshell >/dev/null 2>&1 || scripts/oc plugins install @openclaw/openshell-sandbox > .state/logs/openshell-plugin.log 2>&1 \
   || { tail -20 .state/logs/openshell-plugin.log; echo "could not install the OpenShell plugin of OpenClaw"; exit 1; }
