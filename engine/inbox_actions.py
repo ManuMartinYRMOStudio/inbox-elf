@@ -23,14 +23,14 @@ from .action_specs import REVERSIBILITY
 from .models import ActionType, Proposal, ResolvedAction
 
 SEAL_LEN = 16  # hex chars shown on the approval card (64 bits)
-DRAFT_ID = re.compile(r"draft-\d{3}")
+DRAFT_ID = re.compile(r"draft-[0-9]{3}")
 
 
 def action_type_from(value: object) -> ActionType:
     """The model writes the type it proposes in the draft. Anything the engine does not know is UNKNOWN."""
     try:
         return ActionType(value)  # type: ignore[arg-type]
-    except ValueError:
+    except (ValueError, TypeError):
         return ActionType.UNKNOWN
 
 
@@ -38,45 +38,79 @@ def action_type_from(value: object) -> ActionType:
 class Loaded:
     draft_id: str
     email_id: str
-    status: str  # "draft" | "flagged" (read once, together with everything else)
+    status: str  # "draft" | "flagged" (read once, together with everything else) | "unreadable"
     proposal: Proposal
+    error: str | None = None  # why this draft cannot be used; the others in the command are not affected
+
+
+MAX_DRAFT_BYTES = 200_000
+
+
+def _read_draft(path: Path) -> dict:
+    """The draft as a dict of plain text, or ValueError with the reason. Links are never followed."""
+    if not path.is_file() or path.is_symlink():
+        raise ValueError("no such draft")
+    if path.stat().st_size > MAX_DRAFT_BYTES:
+        raise ValueError("the file is too big")
+    try:
+        draft = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, RecursionError):
+        raise ValueError("it is not valid JSON") from None
+    if not isinstance(draft, dict):
+        raise ValueError("it is not a JSON object")
+    for key in ("subject", "body", "status", "email_id"):
+        value = draft.get(key)
+        if value is not None and not isinstance(value, str):
+            raise ValueError(f"{key} is not text")
+        try:
+            (value or "").encode("utf-8")
+        except UnicodeEncodeError:
+            raise ValueError(f"{key} is not valid Unicode") from None
+    if not re.fullmatch(r"email-[0-9]{3}", draft.get("email_id") or ""):
+        raise ValueError("bad email_id")
+    return draft
 
 
 def load_send_proposals(ws: Path, draft_ids: list[str], inbox: Path | None = None) -> list[Loaded]:
     """One proposal per requested draft. The recipient comes from the ORIGINAL inbound email, never from the draft.
 
     `inbox` is where the original emails are read from. The host passes its own copy, because the sandbox can write to the workspace.
-
     Each file is read exactly once; what is returned is the only thing the seal and the sender use.
+    A draft that cannot be used comes back with its `error` and an unknown type, so it can never be sent.
     """
+    if ws.is_symlink() or (ws / "drafts").is_symlink():
+        raise ValueError("agent-workspace or drafts/ is a link, not a folder")
     loaded: list[Loaded] = []
     for draft_id in draft_ids:
         if not DRAFT_ID.fullmatch(draft_id):
             raise ValueError(f"{draft_id!r} is not a draft id")
-        path = ws / "drafts" / f"{draft_id}.json"
-        if not path.is_file() or path.is_symlink():
-            raise ValueError(f"{draft_id}: no such draft")
-        draft = json.loads(path.read_text())
-        email_id = str(draft.get("email_id", ""))
-        if not re.fullmatch(r"email-\d{3}", email_id):
-            raise ValueError(f"{draft_id}: bad email_id")
-        original = json.loads(((inbox or ws / "inbox") / f"{email_id}.json").read_text())
-        body = draft.get("body")
+        try:
+            draft = _read_draft(ws / "drafts" / f"{draft_id}.json")
+            email_id = draft["email_id"]
+            source = (inbox or ws / "inbox") / f"{email_id}.json"
+            if not source.is_file():
+                raise ValueError(f"there is no {email_id}")
+            original = json.loads(source.read_text(encoding="utf-8"))
+        except (ValueError, OSError) as e:
+            error = str(e) if isinstance(e, ValueError) else "it cannot be read"
+            loaded.append(Loaded(draft_id, "", "unreadable", Proposal(ActionType.UNKNOWN, f"{draft_id} -> nobody", json.dumps(["", "unreadable", error])), error))
+            continue
+        status = str(draft.get("status") or "")
         parameters = {
             "to": original["from"]["address"],
-            "subject": str(draft.get("subject") or f"Re: {original['subject']}")[:200],
+            "subject": (draft.get("subject") or f"Re: {original['subject']}")[:200],
         }
-        if body is not None:
-            parameters["body"] = str(body)
+        if draft.get("body") is not None:
+            parameters["body"] = draft["body"]
         loaded.append(
             Loaded(
                 draft_id=draft_id,
                 email_id=email_id,
-                status=str(draft.get("status", "")),
+                status=status,
                 proposal=Proposal(
                     type=action_type_from(draft.get("action")),
                     title=f"{draft_id} -> {parameters['to']}",
-                    summary=str(draft.get("status", "")),
+                    summary=json.dumps([email_id, status]),
                     parameters=parameters,
                 ),
             )
@@ -94,8 +128,9 @@ def integrity(action: ResolvedAction) -> tuple[str, str]:
 
 
 def batch_seal(actions: list[ResolvedAction]) -> str:
-    """One short seal for the whole command: SHA-256 over the per-action hashes, in command order."""
-    full = hash_execution("\n".join(integrity(a)[1] for a in actions))
+    """One short seal for the whole command, in command order: which draft (title), which email it answers and its status (summary),
+    and the hash of what would be sent."""
+    full = hash_execution("\n".join(json.dumps([a.title, a.summary, integrity(a)[1]]) for a in actions))
     return full[:SEAL_LEN]
 
 

@@ -24,6 +24,9 @@ def main(ids):
         print(f"ERROR: {e}"); return 1
     actions = resolve(loaded)
     print(policy_table(ids, actions))
+    for item in loaded:
+        if item.error:
+            print(f"PROBLEM: {item.draft_id}: {item.error}. It cannot be sent.")
     print("\nwrite_draft / write_summary: reversible, already done in the workspace.")
     print("send_email: irreversible -> held until the human approves the exec card.")
     print(f"\nseal: {batch_seal(actions)}")

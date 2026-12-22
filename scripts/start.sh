@@ -2,6 +2,7 @@
 # Start everything the demo needs as plain processes (no launchd, systemd or brew services). Stop with scripts/stop.sh.
 set -u
 cd "$(dirname "$0")/.." && . scripts/env.sh
+no_links || exit 1
 mkdir -p .state/logs .state/pids .state/mailpit
 # The OpenShell plugin refuses a policy file that others could write, or that sits in a folder others could write. With Ubuntu's default
 # umask (002) every git clone is like that, so the profile uses a private copy, refreshed on every start.

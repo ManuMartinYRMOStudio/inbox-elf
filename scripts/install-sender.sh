@@ -2,12 +2,13 @@
 # Creates the single allow-listed send command at a short, machine-neutral path.
 # (A path like /tmp/inbox-elf/send-reply keeps usernames out of the approval card and the repo.)
 cd "$(dirname "$0")/.." && . scripts/env.sh && ROOT="$PWD"
+no_links || exit 1
 D=/tmp/inbox-elf
 mkdir -p "$D" && [ ! -L "$D" ] && [ -O "$D" ] && chmod 700 "$D" || { echo "$D is a link or belongs to another user: remove it first"; exit 1; }
 cat > "$D/send-reply" <<EOS
 #!/bin/sh
-export MAILPIT_SMTP_PORT=$MAILPIT_SMTP_PORT   # fixed here, whatever the caller's environment says
-exec /usr/bin/python3 -I "$ROOT/host/send_reply.py" "\$@"
+# Empty environment, only the port: a variable in the approved command (DEVELOPER_DIR on macOS, for example) could choose another python3.
+exec /usr/bin/env -i MAILPIT_SMTP_PORT=$MAILPIT_SMTP_PORT /usr/bin/python3 -I "$ROOT/host/send_reply.py" "\$@"
 EOS
 chmod 700 "$D/send-reply"
 

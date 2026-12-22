@@ -10,7 +10,7 @@ while [ $# -gt 0 ]; do case "$1" in --record) REC=(--record "$2"); shift;; --slo
 claude auth status >/dev/null 2>&1 || { echo "Claude Code is not logged in: the agent needs it. Run 'claude auth login' and try again."; exit 1; }
 [ -x .tools/venv/bin/playwright ] || { echo "Run ./setup.sh first."; exit 1; }
 ./start.sh || exit 1
-./reset.sh
+./reset.sh || exit 1
 echo "== chat flow =="
 PLAYWRIGHT_BROWSERS_PATH="$DEMO_ROOT/.tools/browsers" .tools/venv/bin/python demo/drive_chat.py ${REC[@]+"${REC[@]}"} ${SLOW[@]+"${SLOW[@]}"} || { echo "DEMO FAILED"; exit 1; }
 N=$(curl -fsS "http://127.0.0.1:$MAILPIT_UI_PORT/api/v1/messages?limit=50" | python3 -I -c 'import sys,json;print(json.load(sys.stdin)["total"])')

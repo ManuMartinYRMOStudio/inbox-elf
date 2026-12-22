@@ -4,6 +4,7 @@
 # builds the sandbox image; creates the isolated OpenClaw profile "clawmas" (~/.openclaw-clawmas).
 set -eu
 cd "$(dirname "$0")/.." && . scripts/env.sh
+no_links
 OSH_VER=v0.1.12; MP_VER=v1.35.1
 # Pinned release assets: OpenShell CLI, gateway, Docker driver, Mailpit (name + sha256 each)
 case "$(uname -s)-$(uname -m)" in

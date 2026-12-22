@@ -1,6 +1,7 @@
 #!/bin/bash
 # Return the demo to its initial state: no drafts, empty test mailbox, fresh sandbox, pristine workspace files.
 cd "$(dirname "$0")/.." && . scripts/env.sh
+no_links || exit 1
 echo "== reset =="
 find agent-workspace/drafts -type f ! -name .gitkeep -delete 2>/dev/null; echo "drafts cleared"
 [ -d .state/sent ] && find .state/sent -type f -delete; echo "sent markers cleared"
