@@ -20,11 +20,13 @@ if ! alive .state/pids/openshell-gateway.pid; then
   port_busy $OPENSHELL_GW_PORT && { echo "port $OPENSHELL_GW_PORT busy"; exit 1; }
   export OPENSHELL_DB_URL="sqlite:$DEMO_ROOT/.state/openshell/openshell.db"
   export DOCKER_HOST="unix://$(docker_sock)"
-  nohup openshell-gateway --config config/openshell-gateway.toml > .state/logs/openshell-gateway.log 2>&1 &
+  # The driver's Unix socket lives in the state dir and its path must stay under ~104 characters: reach it through a short link.
+  mkdir -p "$XDG_STATE_HOME" && ln -sfn "$XDG_STATE_HOME" /tmp/inbox-elf/state
+  XDG_STATE_HOME=/tmp/inbox-elf/state nohup openshell-gateway --config config/openshell-gateway.toml > .state/logs/openshell-gateway.log 2>&1 &
   echo $! > .state/pids/openshell-gateway.pid
   for i in $(seq 1 30); do openshell status >/dev/null 2>&1 && break; sleep 1; done
 fi
-openshell status 2>&1 | grep -E 'Status|Version' || { echo "OpenShell gateway not reachable"; exit 1; }
+openshell status 2>&1 | grep -E 'Status|Version' || { echo "OpenShell gateway not reachable, last log lines:"; tail -n 5 .state/logs/openshell-gateway.log; exit 1; }
 
 # 3) OpenClaw gateway of the isolated profile (port 19789)
 if ! alive .state/pids/openclaw-gateway.pid; then
