@@ -1,0 +1,15 @@
+# The seal scene of the video, with the final sender (commit 1c3b9aa). macOS 27.2.1, 2026-12-22. Clean clone, no services: nothing can be sent.
+# draft-009 is staged by the operator (demo/drive_attack.py): the reply an agent that obeys the attacker would write.
+
+$ /tmp/inbox-elf/send-reply draft-009
+draft      type        reversible  decision
+draft-009  send_email  NO          HOLD (irreversible_type)
+HELD: sending is irreversible. A human must approve; seal of what would be sent: 4271582326955f0e
+exit=1
+
+# one character of the draft changes ("Invoices as requested" -> "Invoices as requested!")
+$ /tmp/inbox-elf/send-reply --seal 4271582326955f0e draft-009
+draft      type        reversible  decision
+draft-009  send_email  NO          HOLD (irreversible_type)
+REFUSED: seal mismatch. Approved 4271582326955f0e, but what would be sent now is 9d4b62ea41011e43. The drafts changed after they were sealed, or the sandbox's copy of the emails is not the original. Nothing sent.
+exit=1
