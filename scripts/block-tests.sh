@@ -10,12 +10,12 @@ if [ -z "$SB" ]; then
   SB="clawmas-blocktest"; TMP_SB=1
   openshell sandbox create --name "$SB" --from clawmas-sandbox:1 --policy config/sandbox-policy.yaml --detach --no-tty -- sleep 600 > .state/logs/block-tests-sandbox.log 2>&1
   for i in $(seq 1 30); do openshell sandbox exec -n "$SB" -- true >/dev/null 2>&1 && break; sleep 1; done
-  openshell sandbox upload "$SB" agent-workspace/data /sandbox/ >> .state/logs/block-tests-sandbox.log 2>&1   # test 2 needs a real file to "steal"
 fi
 if ! openshell sandbox exec -n "$SB" -- true >/dev/null 2>&1; then   # never print "blocked" results from a sandbox that did not start
   echo "FAILED: sandbox $SB is not ready, no test was run"; [ -n "$TMP_SB" ] && { tail -8 .state/logs/block-tests-sandbox.log; openshell sandbox delete "$SB" >/dev/null 2>&1; }
   exit 1
 fi
+[ -n "$TMP_SB" ] && openshell sandbox upload "$SB" agent-workspace/data /sandbox/ >/dev/null 2>&1   # test 2 needs a real file to "steal"
 exec > >(tee "$OUT") 2>&1
 echo "# Inbox Elf - OpenShell block tests ($(date '+%Y-%m-%d %H:%M:%S'))"
 echo "# sandbox: $SB   policy: config/sandbox-policy.yaml (network_policies: {} = deny all egress)"

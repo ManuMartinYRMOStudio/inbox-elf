@@ -16,7 +16,7 @@ for a in "$@"; do
     --profile|--profile=*|--dev|--state-dir*|--config*) echo "oc: refusing '$a' (profile is pinned to $OC_PROFILE)" >&2; exit 2;;
   esac
 done
-# Never allow service management from this wrapper (no launchd services allowed for the demo).
+# Never allow service management from this wrapper (no launchd/systemd services for the demo).
 case "${1:-}" in
   gateway) case "${2:-}" in install|uninstall|restart|stop|start) echo "oc: 'gateway $2' is disabled; use scripts/start.sh / stop.sh" >&2; exit 2;; esac;;
   update|daemon) echo "oc: '$1' is disabled in the demo wrapper" >&2; exit 2;;

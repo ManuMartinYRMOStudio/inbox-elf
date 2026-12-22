@@ -3,7 +3,7 @@
 set -u
 cd "$(dirname "$0")/.." && . scripts/env.sh
 mkdir -p .state/logs .state/pids .state/mailpit
-scripts/install-sender.sh
+scripts/install-sender.sh || exit 1
 alive() { [ -f "$1" ] && kill -0 "$(cat "$1")" 2>/dev/null; }
 port_busy() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }   # bash built-in: no lsof needed
 

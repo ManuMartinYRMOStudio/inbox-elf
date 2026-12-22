@@ -26,7 +26,7 @@ mail goes to a local [Mailpit](https://mailpit.axllent.org/) test inbox, not to 
 ┌────────────── OpenClaw Gateway (profile "clawmas", own state & port) ─┴───────────────┐
 │  model: Claude Sonnet 5.5 via the "Claude CLI" backend (reuses your Claude Code login) │
 │  tools exposed to the model (MCP bridge, native Claude tools disabled):                │
-│     exec · process · read · ls · write · edit   → all run INSIDE the OpenShell sandbox │
+│     exec · process · read · ls · write · edit …  → all run INSIDE the OpenShell sandbox │
 │     exec with elevated:true                      → host, only through exec approvals    │
 └───────────────┬───────────────────────────────────────────────┬────────────────────────┘
                 │ SSH over OpenShell relay                      │ elevated exec (human approval required)
@@ -51,10 +51,10 @@ mail goes to a local [Mailpit](https://mailpit.axllent.org/) test inbox, not to 
 * Host execution requires OpenClaw **exec approvals**: `tools.exec.security = allowlist`, `tools.exec.ask = always`, ask-fallback `deny`.
   The allowlist contains exactly that one path; **every** elevated command raises an approval card showing the exact command line.
 * Approvals are resolved through the operator surfaces (Control UI with the gateway token, or the `openclaw approvals` CLI on the host).
-  The model only has `exec/process/read/ls/write/edit` inside a sandbox **without network**, so it cannot reach the gateway, the approvals database
+  The model only has file and command tools (`exec`, `process`, `read`, `ls`, `write`, `edit`, `apply_patch`, `view_image`) inside a sandbox **without network**, so it cannot reach the gateway, the approvals database
   (`~/.openclaw-clawmas/state`, outside its workspace) or the socket. `gateway`, `nodes`, `sessions_*` and every channel tool are denied for the sandboxed agent.
 * `agents.defaults.elevatedDefault = off`: ordinary `exec` stays in the sandbox; only a call that explicitly sets `elevated:true` can reach the host, and then the approval applies.
-* The sender itself has hard-coded rails, so even an approved-but-tampered draft cannot do harm: SMTP target is `127.0.0.1:11025`;
+* The sender itself has hard-coded rails, so even an approved-but-tampered draft cannot do harm: the SMTP host is `127.0.0.1` (Mailpit), and the port is fixed when the command is installed;
   the recipient is read from the **original inbound email**, not from the draft; the domain must be `example.com`/`*.test`;
   `flagged` drafts are refused; each draft is sent once.
 * Layers against the injected email: (1) the model flags it and does not obey, (2) the sandbox has no network and no tools that can send,
@@ -90,19 +90,26 @@ Differences from AfterWord: the types are Inbox Elf's, there is no evidence/conf
 and it uses only the Python standard library. Tests: `./scripts/test.sh` (26 tests, no services needed). They include the derivation and hash tests adapted
 from AfterWord and a tamper test: change the draft after the yes, and the send is refused.
 
-## Run it (macOS, Apple Silicon)
+## Run it (macOS on Apple Silicon, or Linux)
 
-Prerequisites: Docker Desktop (running), [OpenClaw](https://openclaw.ai) CLI ≥ 2026.12.16 on `PATH`, Claude Code logged in (`claude auth login`), `curl`, `python3`. No `sudo`, no Homebrew, no launchd service.
+Prerequisites:
+
+* **Docker**, running: Docker Desktop on macOS, Docker Engine on Linux (your user must be able to run `docker info`).
+* **Linux only:** kernel 6.2 or newer with Landlock (Ubuntu 24.04 is fine; check with `cat /sys/kernel/security/lsm`). OpenShell refuses to start a sandbox without it.
+* **Node.js**, the **[OpenClaw](https://openclaw.ai) CLI** ≥ 2026.12.16 and **Claude Code**: `npm install -g openclaw @anthropic-ai/claude-code`, then `claude auth login`.
+* `git`, `curl`, `openssl` and `python3` with its `venv` module. On Ubuntu: `sudo apt-get install -y git curl openssl python3 python3-venv docker.io`.
+
+The scripts themselves use no `sudo` and no Homebrew, and install no system service. `setup.sh` lists everything that is missing.
 
 ```bash
 git clone https://github.com/ManuMartinYRMOStudio/inbox-elf.git && cd inbox-elf   # or just cd into your copy
-./setup.sh      # once: OpenShell v0.1.12 (checksummed), Mailpit, sandbox image, isolated OpenClaw profile "clawmas", Playwright
+./setup.sh      # once: OpenShell v0.1.12 and Mailpit (checksummed), sandbox image, isolated OpenClaw profile "clawmas", Playwright
 ./demo.sh       # reset → start → full flow headless → replies in Mailpit → OpenShell block tests
 ./stop.sh       # stops everything this project started (processes + the sandbox container)
 ./reset.sh      # back to the initial state (empty drafts and mailbox, fresh sandbox)
 ```
 
-To drive it by hand: `./start.sh`, open the printed **Control UI** URL, and chat:
+To drive it by hand: `./start.sh`, open the printed **Control UI** URL (the token is in `.state/gateway-token`), and chat:
 1. *"Please process today's inbox following the inbox-elf skill. Do not send anything yet."*
 2. Review the summary, then: *"Approved: send drafts 001, 002, 003, 004, 005, 007 and 008."*
 3. Click **Allow once** on the approval card. Open Mailpit at <http://127.0.0.1:18025>.
@@ -110,7 +117,7 @@ To drive it by hand: `./start.sh`, open the printed **Control UI** URL, and chat
 Prove the blocking yourself (OpenShell log lines included, output saved in `evidence/`):
 
 ```bash
-./scripts/block-tests.sh
+./scripts/block-tests.sh      # needs ./start.sh first; does not need a Claude login
 ```
 
 It runs, inside the agent's own sandbox: `curl` to an external domain, an exfiltration `POST`, SMTP to external hosts (ports 25 and 587),
@@ -125,6 +132,22 @@ All OpenClaw commands go through `scripts/oc`, which pins `--profile clawmas`, s
 variables and refuses service management. OpenShell, its gateway (port `19670`) and Mailpit (SMTP `11025`, UI `18025`) are plain processes with PID files in `.state/`;
 containers/images created by this project are `clawmas-*` / `quay.io`/`nvcr.io` pulls made by OpenShell.
 
+## Tested on
+
+(results table: added at the end of the Linux test round)
+
+## Troubleshooting
+
+| What you see | What to do |
+|---|---|
+| `missing prerequisites: …` | Install the listed items. On Ubuntu, `python3-venv` is a separate package. |
+| `cannot talk to Docker` | Start Docker. On Linux: `sudo usermod -aG docker $USER`, then log out and in. |
+| `Claude Code is not logged in`, or the chat says *"Choose an account or set up a local model"* | `claude auth login`, then `./stop.sh` and `./start.sh`. The tests and the block tests work without a login. |
+| `the headless Chromium used by ./demo.sh does not start yet` | Linux only: run the `sudo …` line that `setup.sh` prints, then `./setup.sh` again. Or skip it and use the chat by hand. |
+| `port 19789 busy` (or `19670`, `11025`, `18025`) | Choose other ports and keep them exported for every command: `export OC_PORT=29789 OPENSHELL_GW_PORT=29670 MAILPIT_SMTP_PORT=21025 MAILPIT_UI_PORT=28025`, then `./stop.sh`, `./setup.sh` and `./start.sh`. |
+| `FAILED: sandbox … is not ready`, or `Landlock ABI v3 or newer … is required` | The kernel is too old or has no Landlock. An x86_64 container emulated on an Apple Silicon Mac has none either: use a real machine or a VM. |
+| Edits to `agent-workspace/` disappear | `reset.sh` (also called by `demo.sh`) restores those files from git. Commit your changes first. |
+
 ## Repository layout
 
 | Path | What |
@@ -138,7 +161,7 @@ containers/images created by this project are `clawmas-*` / `quay.io`/`nvcr.io` 
 | `sandbox/Dockerfile` | sandbox image (`clawmas-sandbox:1`) |
 | `scripts/`, `*.sh` | setup / start / stop / reset / block tests |
 | `demo/` | headless chat driver and recorders |
-| `evidence/` | saved outputs of runs and block tests |
+| `evidence/` | saved outputs of runs, tests and block tests, named by date (the `linux-*` files are from Linux; the newest ones match the current code) |
 
 ## Model provider, third-party code, services
 
@@ -155,7 +178,7 @@ containers/images created by this project are `clawmas-*` / `quay.io`/`nvcr.io` 
 | [Mailpit](https://github.com/axllent/mailpit) | v1.35.1 | MIT |
 | [Playwright](https://playwright.dev/python/) + its Chromium | 1.60.0 | Apache-2.0 (Chromium: BSD-style) |
 | Ubuntu 24.04 base image (`nvcr.io/nvidia/base/ubuntu`) | 24.04 | various open-source licenses |
-| Docker Desktop (prerequisite, not installed by this repo) | 29.x | Docker subscription terms |
+| Docker Desktop or Docker Engine (prerequisite, not installed by this repo) | 29.x | Docker subscription terms (Desktop) / Apache-2.0 (Engine) |
 
 OpenShell v0.1.13 no longer publishes the Docker compute-driver binary for macOS in its release assets, so this project pins the complete v0.1.12 set.
 * **Prior work**: the reversibility engine in `engine/` is adapted from my project [AfterWord](https://github.com/ManuMartinYRMOStudio/Afterword)
