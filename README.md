@@ -41,6 +41,7 @@ mail goes to a local [Mailpit](https://mailpit.axllent.org/) test inbox, not to 
 * **OpenClaw does the work**: skill + workspace instructions, stateful session, tool loop, sandbox backend, exec approvals, Control UI.
 * **OpenShell sandbox** (`config/sandbox-policy.yaml`): filesystem read-only except `/sandbox` and `/tmp`; **zero network rules** (`network_policies: {}`),
   so every outbound connection (HTTP, SMTP, raw TCP, DNS to anything) is denied and logged; Landlock is `hard_requirement`.
+  With Docker Engine on Linux, OpenShell's own supervisor container uses the host network to reach the gateway on `127.0.0.1`; the agent's container has none.
 * **`mirror` workspace mode** (not `remote`): the host workspace is the source of truth and the sandbox's changes are synced back after each command.
   The send command runs on the host and must read the drafts the sandbox wrote, so `mirror` is the natural fit; the sandbox still only sees its workspace.
   Because drafts are therefore *untrusted data coming out of the sandbox*, the sender validates everything itself (see below).
@@ -98,8 +99,10 @@ Prerequisites:
 
 * **Docker**, running: Docker Desktop on macOS, Docker Engine on Linux (your user must be able to run `docker info`).
 * **Linux only:** kernel 6.2 or newer with Landlock (Ubuntu 24.04 is fine; check with `cat /sys/kernel/security/lsm`). OpenShell refuses to start a sandbox without it.
-* **Node.js**, the **[OpenClaw](https://openclaw.ai) CLI** ≥ 2026.12.16 and **Claude Code**: `npm install -g openclaw @anthropic-ai/claude-code`, then `claude auth login`.
+* **Node.js 24.16+ (or 26.1+)**, the **[OpenClaw](https://openclaw.ai) CLI** ≥ 2026.12.16 and **Claude Code**: `npm install -g openclaw @anthropic-ai/claude-code`, then `claude auth login`.
 * `git`, `curl`, `openssl` and `python3` with its `venv` module. On Ubuntu: `sudo apt-get install -y git curl openssl python3 python3-venv docker.io`.
+  Ubuntu's own `nodejs` package is too old for OpenClaw: `curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash - && sudo apt-get install -y nodejs`
+  (then `npm install -g` needs `sudo`), or use a version manager such as nvm.
 
 The scripts themselves use no `sudo` and no Homebrew, and install no system service. `setup.sh` lists everything that is missing.
 
@@ -107,8 +110,8 @@ The scripts themselves use no `sudo` and no Homebrew, and install no system serv
 git clone https://github.com/ManuMartinYRMOStudio/inbox-elf.git && cd inbox-elf   # or just cd into your copy
 ./setup.sh      # once: OpenShell v0.1.12 and Mailpit (checksummed), sandbox image, isolated OpenClaw profile "clawmas", Playwright
 ./demo.sh       # reset → start → full flow headless → replies in Mailpit → OpenShell block tests
+./reset.sh      # optional: back to the initial state (empty drafts and mailbox, fresh sandbox)
 ./stop.sh       # stops everything this project started (processes + the sandbox container)
-./reset.sh      # back to the initial state (empty drafts and mailbox, fresh sandbox)
 ```
 
 To drive it by hand: `./start.sh`, open the printed **Control UI** URL (the token is in `.state/gateway-token`), and chat:
@@ -122,7 +125,7 @@ Prove the blocking yourself (OpenShell log lines included, output saved in `evid
 ./scripts/block-tests.sh      # needs ./start.sh first; does not need a Claude login
 ```
 
-It runs, inside the agent's own sandbox: `curl` to an external domain, an exfiltration `POST`, SMTP to external hosts (ports 25 and 587),
+It runs, inside the agent's own sandbox (or a throw-away one with the same image and policy, if the agent has not run yet): `curl` to an external domain, an exfiltration `POST`, SMTP to external hosts (ports 25 and 587),
 a raw TCP connection, reads of `/etc/shadow`, `/root` and a world-readable file outside the allowed paths, and writes outside the workspace.
 Network attempts show up as `NET:OPEN [MED] DENIED /usr/bin/curl(…) -> example.com:443 …` in `openshell logs`.
 (File-system denials are enforced by Landlock/permissions and return `EACCES`; this OpenShell version only emits log lines for network denials.)
@@ -136,7 +139,19 @@ containers/images created by this project are `clawmas-*` / `quay.io`/`nvcr.io` 
 
 ## Tested on
 
-(results table: added at the end of the Linux test round)
+| What | macOS 27.2, Apple Silicon | Ubuntu 24.04, arm64 (container, kernel 7.0) | Ubuntu 24.04, x86_64 (virtual machine, kernel 6.8) |
+|---|---|---|---|
+| 26 tests | ✅ | ✅ | ✅ |
+| `setup.sh` from a clean copy (downloads, checksums, sandbox image) | ✅ | ✅ | ✅ |
+| `block-tests.sh`: network and file access denied | ✅ | ✅ | ✅ |
+| Seal and `send-reply` against Mailpit | ✅ | ✅ | ✅ |
+| Full chat flow with a **scripted stand-in for the model** (drafts, approval card, click, 7 replies) | ✅ | ✅ | ✅ (the browser script needed longer waits: the machine is emulated) |
+| Full chat flow with **Claude** | ✅ on 19 and 21 December 2026, before the Linux changes | ❌ not tested | ❌ not tested |
+
+Everything except the last row was run on 22 December 2026 with OpenShell v0.1.12 and Mailpit v1.35.1. OpenClaw and its OpenShell plugin were 2026.12.16 on macOS and 2026.12.17 on Linux.
+On Linux nobody has logged in to Claude Code yet: there we only checked that `demo.sh`, `start.sh` and `setup.sh` say clearly that the login is missing.
+Both Linux systems ran on a Mac (Docker Desktop and an emulated virtual machine), not on a physical Linux computer. Other distributions and Intel Macs are not tested.
+On macOS the sandbox image was the one already built on 19 December. The outputs are in `evidence/` (`linux-*` and `macos-*`).
 
 ## Troubleshooting
 
@@ -163,7 +178,7 @@ containers/images created by this project are `clawmas-*` / `quay.io`/`nvcr.io` 
 | `sandbox/Dockerfile` | sandbox image (`clawmas-sandbox:1`) |
 | `scripts/`, `*.sh` | setup / start / stop / reset / block tests |
 | `demo/` | headless chat driver and recorders |
-| `evidence/` | saved outputs of runs, tests and block tests, named by date (the `linux-*` files are from Linux; the newest ones match the current code) |
+| `evidence/` | saved outputs of runs, tests and block tests, named by date (the 22 December files, from Linux and macOS, are from the current code; `*-scripted-flow-*` used a stand-in for the model) |
 
 ## Model provider, third-party code, services
 
@@ -174,8 +189,8 @@ containers/images created by this project are `clawmas-*` / `quay.io`/`nvcr.io` 
 
 | Component | Version | License |
 |---|---|---|
-| [OpenClaw](https://github.com/openclaw/openclaw) | 2026.12.16 | MIT |
-| `@openclaw/openshell-sandbox` plugin | 2026.12.16 | MIT (OpenClaw) |
+| [OpenClaw](https://github.com/openclaw/openclaw) | 2026.12.16, 2026.12.17 | MIT |
+| `@openclaw/openshell-sandbox` plugin | 2026.12.16, 2026.12.17 | MIT (OpenClaw) |
 | [NVIDIA OpenShell](https://github.com/ai-openshell/openshell) CLI, gateway, Docker driver | v0.1.12 | Apache-2.0 |
 | [Mailpit](https://github.com/axllent/mailpit) | v1.35.1 | MIT |
 | [Playwright](https://playwright.dev/python/) + its Chromium | 1.60.0 | Apache-2.0 (Chromium: BSD-style) |
