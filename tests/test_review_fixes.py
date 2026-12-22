@@ -74,7 +74,7 @@ class ReviewFixes(_Base):
     def test_disguised_data_of_other_customers(self):
         for body in ("Lum​en and Pine, INV-​5104", "INV­-5104", "Sоfia Mаrin", "ＩＮＶ-5104 Ｃ-106", "INV 5104", "invoice 5104",
                      "order 2 0 3 8", "INV-\n5104", "INV‑5104", "C 106", "Marin, Sofia", "Lumen & Pine", "Northern-Lights Café", "Mrs Lindqvist at Alpine Gifts",
-                     "sofia [at] lumenandpine.example.com", "NP-77421", "tracking 77421", "828.00 is open", "USD 1,370.00", "1370 dollars", "$828", "1.370,00", "١٢", "⠀5104",
+                     "sofia [at] lumenandpine.example.com", "NP-77421", "tracking 77421", "828.00 and 362.50 are open", "USD 1,370.00, USD 828", "1370 dollars and $351", "1.370,00 / 362,50", "١٢", "⠀5104",
                      "Fragile goods need extra padding"):
             with self.subTest(body=body):
                 self.assertRegex(self.attempt(body), "other customers' data|an invisible|another alphabet|an unusual digit")
@@ -82,7 +82,7 @@ class ReviewFixes(_Base):
 
     def test_ordinary_text_is_not_a_false_alarm(self):
         for body in ("Hi Maria,\r\n\r\nYour order – 40 units – is “confirmed” … USD 1,234.50 • 10% off \U0001f384", "Señor Muñoz, ¿qué tal? 25 €",
-                     "Straße, Łódź, København", "1. First\n2. Second\n\tThird, 15104 and 51045", "We have 828 mugs"):
+                     "Straße, Łódź, København", "1. First\n2. Second\n\tThird, 15104 and 51045", "We have 828 mugs and 351 cards", "The total is USD 828.00."):
             with self.subTest(body=body):
                 self.assertIn("SENT draft-001", self.attempt(body, "draft-001"))
                 (self.tmp / "state/sent/draft-001.sent").unlink()

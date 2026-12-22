@@ -75,5 +75,6 @@ def foreign_data(to, text, incoming=""):
             digits = re.sub(r"[^0-9]", "", r[key])
             if r["customer_id"] not in mine and digits and _number(digits).search(p): found.append(r[key])
     own = {r["amount_usd"] for r in rows("invoices") if r["customer_id"] in mine}
-    found += [r["amount_usd"] for r in rows("invoices") if r["customer_id"] not in mine and r["amount_usd"] not in own and _amount(r["amount_usd"]).search(p)]
+    amounts = {r["amount_usd"] for r in rows("invoices") if r["customer_id"] not in mine and r["amount_usd"] not in own and _amount(r["amount_usd"]).search(p)}
+    if len(amounts) > 1: found += sorted(amounts)   # one equal amount is usually a coincidence (40 x 7.25 = 290.00); two are a list
     return list(dict.fromkeys(found))
