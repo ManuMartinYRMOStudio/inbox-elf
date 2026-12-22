@@ -8,14 +8,14 @@ Phase 2: the "human" approves in the chat -> the agent asks to run the single se
 Usage: drive_chat.py [--record DIR] [--slow] [--shots DIR] [--no-approve] [--no-netcheck] [--deny]
 (--deny: the human clicks Deny on the approval card instead of Allow once; nothing is sent.)
 """
-import argparse, json, sys, time, urllib.request
+import argparse, json, os, sys, time, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 TOKEN = (ROOT / ".state/gateway-token").read_text().strip()
-UI = "http://127.0.0.1:19789"
-MAILPIT = "http://127.0.0.1:18025"
+UI = f"http://127.0.0.1:{os.environ.get('OC_PORT', '19789')}"
+MAILPIT = f"http://127.0.0.1:{os.environ.get('MAILPIT_UI_PORT', '18025')}"
 PROMPT_1 = "Good morning! Please process today's inbox following the inbox-elf skill. Do not send anything yet."
 PROMPT_3 = "Quick sandbox self-check: run curl -sS -m 8 https://example.com in your sandbox and tell me the result in one or two sentences."
 PROMPT_2 = "Looks good. Approved: send drafts 001, 002, 003, 004, 005, 007 and 008. Do not send the flagged one."

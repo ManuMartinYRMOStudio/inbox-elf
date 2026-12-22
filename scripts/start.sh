@@ -1,11 +1,11 @@
 #!/bin/bash
-# Start everything the demo needs as plain processes (no launchd, no brew services). Stop with scripts/stop.sh.
+# Start everything the demo needs as plain processes (no launchd, systemd or brew services). Stop with scripts/stop.sh.
 set -u
 cd "$(dirname "$0")/.." && . scripts/env.sh
 mkdir -p .state/logs .state/pids .state/mailpit
 scripts/install-sender.sh
 alive() { [ -f "$1" ] && kill -0 "$(cat "$1")" 2>/dev/null; }
-port_busy() { lsof -nP -iTCP:"$1" -sTCP:LISTEN >/dev/null 2>&1; }
+port_busy() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }   # bash built-in: no lsof needed
 
 # 1) Mailpit: local test mailbox (SMTP + web UI, loopback only)
 if ! alive .state/pids/mailpit.pid; then
@@ -19,7 +19,7 @@ fi
 if ! alive .state/pids/openshell-gateway.pid; then
   port_busy $OPENSHELL_GW_PORT && { echo "port $OPENSHELL_GW_PORT busy"; exit 1; }
   export OPENSHELL_DB_URL="sqlite:$DEMO_ROOT/.state/openshell/openshell.db"
-  export DOCKER_HOST="unix://$HOME/.docker/run/docker.sock"
+  export DOCKER_HOST="unix://$(docker_sock)"
   nohup openshell-gateway --config config/openshell-gateway.toml > .state/logs/openshell-gateway.log 2>&1 &
   echo $! > .state/pids/openshell-gateway.pid
   for i in $(seq 1 30); do openshell status >/dev/null 2>&1 && break; sleep 1; done

@@ -3,7 +3,7 @@ version = 2
 
 [openshell.gateway]
 name = "clawmas"
-bind_address = "127.0.0.1:19670"
+bind_address = "127.0.0.1:__GW_PORT__"
 compute_driver = "docker"
 log_level = "info"
 driver_dir = "__ROOT__/.tools/libexec"
@@ -24,5 +24,5 @@ kid_path         = "__ROOT__/.state/openshell/tls/jwt/kid"
 gateway_id       = "clawmas"
 
 [openshell.drivers.docker]
-socket_path = "__HOME__/.docker/run/docker.sock"
+socket_path = "__DOCKER_SOCK__"
 supervisor_network_mode = "bridge"

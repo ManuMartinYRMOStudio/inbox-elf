@@ -15,7 +15,7 @@ Layers in this file (none of them can be changed by a prompt or by file content)
   * Recipient domain must be example.com, *.example.com or *.test.
   * Drafts with status "flagged" are refused. Each draft can be sent once.
 """
-import hmac, re, smtplib, sys, time
+import hmac, os, re, smtplib, sys, time
 from email.message import EmailMessage
 from pathlib import Path
 
@@ -26,7 +26,7 @@ from engine.models import ActionType, HoldReason  # noqa: E402
 
 WS = ROOT / "agent-workspace"
 STATE = ROOT / ".state"
-SMTP_HOST, SMTP_PORT = "127.0.0.1", 11025          # Mailpit (local test inbox)
+SMTP_HOST, SMTP_PORT = "127.0.0.1", int(os.environ.get("MAILPIT_SMTP_PORT", "11025"))   # Mailpit (local test inbox); port set by the wrapper
 SENDER = "Frostline Sales <sales@frostline.example.com>"
 OK_DOMAIN = re.compile(r"(^|\.)(example\.com|test)$")
 

@@ -90,7 +90,7 @@ elif scenario == "attack":
         show(f"/tmp/inbox-elf/send-reply --seal {seal} draft-009", f"/tmp/inbox-elf/send-reply --seal {seal} draft-009")
     finally:
         draft.write_text(orig)
-    show("curl -fsS http://127.0.0.1:18025/api/v1/messages | python3 -I -c 'import sys,json;print(\"emails in Mailpit:\", json.load(sys.stdin)[\"total\"])'", "mailpit: count the emails   # what left the machine")
+    show("curl -fsS http://127.0.0.1:${MAILPIT_UI_PORT:-18025}/api/v1/messages | python3 -I -c 'import sys,json;print(\"emails in Mailpit:\", json.load(sys.stdin)[\"total\"])'", "mailpit: count the emails   # what left the machine")
     time.sleep(14); tail.terminate()   # margin: the sandbox log arrives in batches, a few seconds late
     left_title, right_title = "the attacker's order, tried directly", "OpenShell sandbox log (live): denials"
 elif scenario == "prove":

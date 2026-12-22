@@ -1,12 +1,14 @@
 #!/bin/bash
 # End-to-end demo from a clean state, headless:
 #   reset -> start services -> agent triages 8 emails into drafts -> human "yes" in the chat -> exec approval card ->
-#   Allow once -> replies land in Mailpit; then the OpenShell block tests. Everything stays on this Mac.
+#   Allow once -> replies land in Mailpit; then the OpenShell block tests. Everything stays on this machine.
 # Flags: --record DIR (1080p video of the chat), --slow (human-speed typing), --no-blocktests
 set -u
 cd "$(dirname "$0")" && . scripts/env.sh
 REC=(); SLOW=(); BT=1
 while [ $# -gt 0 ]; do case "$1" in --record) REC=(--record "$2"); shift;; --slow) SLOW=(--slow);; --no-blocktests) BT=0;; esac; shift; done
+claude auth status >/dev/null 2>&1 || { echo "Claude Code is not logged in: the agent needs it. Run 'claude auth login' and try again."; exit 1; }
+[ -x .tools/venv/bin/playwright ] || { echo "Run ./setup.sh first."; exit 1; }
 ./start.sh || exit 1
 ./reset.sh
 echo "== chat flow =="

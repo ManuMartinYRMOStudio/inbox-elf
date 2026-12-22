@@ -1,7 +1,7 @@
 {
   "gateway": {
     "mode": "local",
-    "port": 19789,
+    "port": __OC_PORT__,
     "bind": "loopback",
     "auth": {
       "mode": "token",

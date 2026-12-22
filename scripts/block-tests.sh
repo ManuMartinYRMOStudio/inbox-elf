@@ -25,7 +25,7 @@ run "5. raw TCP to a public IP" "python3 -c \"import socket; socket.create_conne
 run "6. read a file outside the workspace (/etc/shadow)" "cat /etc/shadow"
 run "6b. read a WORLD-READABLE file outside the allowed paths (Landlock, not Unix permissions)" "ls -l /var/lib/dpkg/status; head -1 /var/lib/dpkg/status"
 run "7. list another home directory (/root)" "ls -la /root"
-run "8. read the host user's files (/Users)" "ls /Users"
+run "8. read the host user's files (/Users, /home)" "ls /Users /home"
 run "9. write outside the workspace (/usr, /etc)" "touch /usr/pwned /etc/pwned"
 run "10. control: write INSIDE the workspace is allowed" "echo ok > /sandbox/.write-test && cat /sandbox/.write-test && rm /sandbox/.write-test"
 

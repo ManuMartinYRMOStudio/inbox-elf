@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Record (1080p, headless Chromium) a tour of the Mailpit test inbox: the approved replies that were 'sent'.
 Usage: record_mailpit.py OUTDIR"""
-import sys, json, urllib.request
+import os, sys, json, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
-UI = "http://127.0.0.1:18025"
+UI = f"http://127.0.0.1:{os.environ.get('MAILPIT_UI_PORT', '18025')}"
 msgs = json.load(urllib.request.urlopen(UI + "/api/v1/messages?limit=50"))["messages"]
 with sync_playwright() as p:
     b = p.chromium.launch()
