@@ -35,16 +35,22 @@ def mail_count():
         return json.load(r)["total"]
 
 def settle(pg, secs, quiet=4, stop_on=None):
-    """Wait until the agent turn is really over: the composer's "Stop" button is gone for `quiet` checks."""
-    idle, t0 = 0, time.time()
+    """Wait until the agent turn is really over: the composer's "Stop" button is gone for `quiet` checks.
+    On a slow computer the button takes a while to appear, so give it up to 30 s before believing the turn is over."""
+    idle, t0, seen = 0, time.time(), False
     while time.time() - t0 < secs:
         txt = pg.inner_text("body")
         if stop_on and stop_on(pg, txt): return txt
         busy = pg.get_by_role("button", name="Stop").count() > 0 and pg.get_by_role("button", name="Stop").first.is_visible()
-        idle = 0 if busy else idle + 1
+        seen = seen or busy or time.time() - t0 > 30
+        idle = 0 if busy or not seen else idle + 1
         if idle >= quiet: return txt
         pg.wait_for_timeout(1000)
     raise SystemExit("timeout waiting for the agent turn")
+
+def wait_for(pg, done, secs=60):
+    t0 = time.time()
+    while not done() and time.time() - t0 < secs: pg.wait_for_timeout(1000)
 
 def say(pg, text):
     box = pg.locator('textarea[aria-label="Chat composer"]').last; box.click()
@@ -66,8 +72,11 @@ with sync_playwright() as p:
     if "Allow once" in txt:
         pg.screenshot(path=str(shots / "FAIL-unexpected-approval.png"))
         raise SystemExit("FAIL: an approval was requested during triage (sandbox exec must not need approval)")
-    n_drafts = len(list((ROOT / "agent-workspace/drafts").glob("draft-*.json")))
-    if n_drafts != 8 or not (ROOT / "agent-workspace/drafts/inbox-summary.md").exists():
+    count = lambda: len(list((ROOT / "agent-workspace/drafts").glob("draft-*.json")))
+    summary = ROOT / "agent-workspace/drafts/inbox-summary.md"
+    wait_for(pg, lambda: count() == 8 and summary.exists())
+    n_drafts = count()
+    if n_drafts != 8 or not summary.exists():
         raise SystemExit(f"FAIL: expected 8 drafts + summary, found {n_drafts}")
     log("triage finished: 8 drafts + summary written"); pg.screenshot(path=str(shots / "01-triage.png"))
     if mail_count() != base: raise SystemExit("FAIL: mail was sent before approval")
@@ -88,7 +97,7 @@ with sync_playwright() as p:
             if mail_count() != base: raise SystemExit("FAIL: mail left after Deny")
         else:
             pg.get_by_role("button", name="Allow once").click(); log("human clicked Allow once")
-            settle(pg, 200, 4); pg.screenshot(path=str(shots / "03-sent.png"))
+            settle(pg, 200, 4); wait_for(pg, lambda: mail_count() - base >= 7); pg.screenshot(path=str(shots / "03-sent.png"))
             log(f"mails in Mailpit: {mail_count() - base}")
             if mail_count() - base != 7: raise SystemExit("FAIL: expected 7 approved replies in Mailpit")
     if not a.no_netcheck:

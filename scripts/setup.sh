@@ -32,7 +32,8 @@ need docker "Docker Desktop, or Docker Engine on Linux (your user must be able t
 need curl "e.g. sudo apt-get install curl"
 need openssl "e.g. sudo apt-get install openssl"
 need python3 "e.g. sudo apt-get install python3 python3-venv"
-need openclaw "npm install -g openclaw (needs Node.js), see https://openclaw.ai"
+need openclaw "npm install -g openclaw (needs Node.js 24.16+ or 26.1+), see https://openclaw.ai"
+if command -v openclaw >/dev/null && ! openclaw --version >/dev/null 2>&1; then MISSING="$MISSING\n  - openclaw is installed but does not start: it needs Node.js 24.16+ or 26.1+ (you have $(node -v 2>/dev/null))"; fi
 need claude "Claude Code: npm install -g @anthropic-ai/claude-code"
 if command -v python3 >/dev/null && ! python3 -c 'import ensurepip, venv' 2>/dev/null; then MISSING="$MISSING\n  - python3 venv module: e.g. sudo apt-get install python3-venv"; fi
 [ -z "$MISSING" ] || { printf "missing prerequisites:$MISSING\n"; exit 1; }
@@ -79,8 +80,7 @@ docker image inspect clawmas-sandbox:1 >/dev/null 2>&1 || docker build -q --labe
 
 # Playwright (own Chromium): only needed by ./demo.sh and the recorders, so a problem here does not stop the setup
 pw() { PLAYWRIGHT_BROWSERS_PATH="$DEMO_ROOT/.tools/browsers" .tools/venv/bin/python "$@"; }
-[ -x .tools/venv/bin/playwright ] || { python3 -m venv .tools/venv && .tools/venv/bin/pip -q install playwright==1.60.0; }
-if ! { pw -m playwright install chromium && pw -c 'from playwright.sync_api import sync_playwright as s
+if ! { { [ -x .tools/venv/bin/playwright ] || { python3 -m venv .tools/venv && .tools/venv/bin/pip -q install playwright==1.60.0; }; } && pw -m playwright install chromium && pw -c 'from playwright.sync_api import sync_playwright as s
 with s() as p: p.chromium.launch().close()'; } > .state/logs/playwright-setup.log 2>&1; then
   PW_WARN="NOTE: the headless Chromium used by ./demo.sh does not start yet (see .state/logs/playwright-setup.log).
 On Linux it needs a few system libraries. Install them and run ./setup.sh again:

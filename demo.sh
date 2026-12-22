@@ -17,4 +17,7 @@ N=$(curl -fsS "http://127.0.0.1:$MAILPIT_UI_PORT/api/v1/messages?limit=50" | pyt
 D=$(ls agent-workspace/drafts/draft-*.json | wc -l | tr -d ' ')
 echo; echo "RESULT: $D drafts written (8 emails) | $N replies in Mailpit (7 approved, 1 flagged and never sent)"
 echo "Mailpit: http://127.0.0.1:$MAILPIT_UI_PORT"
-if [ "$BT" = 1 ]; then echo; ./scripts/block-tests.sh | sed -n '/OpenShell sandbox log/,$p'; fi
+if [ "$BT" = 1 ]; then
+  echo; BTLOG=$(./scripts/block-tests.sh) || { echo "$BTLOG"; echo "BLOCK TESTS FAILED"; exit 1; }
+  echo "$BTLOG" | sed -n '/OpenShell sandbox log/,$p'
+fi

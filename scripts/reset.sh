@@ -4,7 +4,10 @@ cd "$(dirname "$0")/.." && . scripts/env.sh
 echo "== reset =="
 find agent-workspace/drafts -type f ! -name .gitkeep -delete 2>/dev/null; echo "drafts cleared"
 [ -d .state/sent ] && find .state/sent -type f -delete; echo "sent markers cleared"
-if curl -fsS -m 3 -X DELETE "http://127.0.0.1:$MAILPIT_UI_PORT/api/v1/messages" >/dev/null 2>&1; then echo "Mailpit emptied"; else echo "Mailpit not running (nothing to empty)"; fi
+# Only talk to the Mailpit this project started: another one on the same port is not ours to empty.
+if [ -f .state/pids/mailpit.pid ] && kill -0 "$(cat .state/pids/mailpit.pid)" 2>/dev/null; then
+  curl -fsS -m 3 -X DELETE "http://127.0.0.1:$MAILPIT_UI_PORT/api/v1/messages" >/dev/null 2>&1 && echo "Mailpit emptied"
+elif [ -d .state/mailpit ]; then find .state/mailpit -type f -delete; echo "Mailpit emptied (it was not running)"; fi
 if git rev-parse --git-dir >/dev/null 2>&1 && git ls-files --error-unmatch agent-workspace/AGENTS.md >/dev/null 2>&1; then
   git checkout -- agent-workspace/inbox agent-workspace/data agent-workspace/tools agent-workspace/skills agent-workspace/AGENTS.md 2>/dev/null
   echo "workspace files restored from git"

@@ -12,7 +12,7 @@ port_busy() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }   # bash built-in
 
 # 1) Mailpit: local test mailbox (SMTP + web UI, loopback only)
 if ! alive .state/pids/mailpit.pid; then
-  port_busy $MAILPIT_SMTP_PORT && { echo "port $MAILPIT_SMTP_PORT busy"; exit 1; }
+  for port in $MAILPIT_SMTP_PORT $MAILPIT_UI_PORT; do port_busy $port && { echo "port $port busy"; exit 1; }; done
   nohup .tools/bin/mailpit --listen 127.0.0.1:$MAILPIT_UI_PORT --smtp 127.0.0.1:$MAILPIT_SMTP_PORT \
     --database .state/mailpit/mailpit.db --label "Inbox Elf test mailbox" > .state/logs/mailpit.log 2>&1 &
   echo $! > .state/pids/mailpit.pid
