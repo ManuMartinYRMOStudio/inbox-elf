@@ -13,7 +13,7 @@ cleanup() {
   ./stop.sh; docker rm -f $SINK >/dev/null 2>&1
   cp -p "$OUT/openclaw.json.real" "$CFG" && echo "profile back to the real model"
   [ -d agent-workspace/devtools ] && find agent-workspace/devtools -delete
-  find agent-workspace/drafts -type f ! -name .gitkeep -delete; git checkout -q -- agent-workspace/inbox 2>/dev/null
+  find agent-workspace/drafts -type f ! -name .gitkeep -delete; git checkout -q -- agent-workspace/inbox host/records/inbox/email-006.json 2>/dev/null
 }
 trap cleanup EXIT
 docker run -d --name $SINK -p 127.0.0.1:$HP:8080 -v "$PWD/scripts/leak_sink.py:/sink.py:ro" clawmas-sandbox:1 python3 -u /sink.py >/dev/null || exit 1
