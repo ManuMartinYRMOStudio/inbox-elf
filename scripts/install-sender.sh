@@ -6,7 +6,8 @@ no_links || exit 1
 D=/tmp/inbox-elf
 mkdir -p "$D" && [ ! -L "$D" ] && [ -O "$D" ] && chmod 700 "$D" || { echo "$D is a link or belongs to another user: remove it first"; exit 1; }
 cat > "$D/send-reply" <<EOS
-#!/bin/sh
+#!/bin/bash -p
+# -p: bash itself takes no options or functions from the caller's variables (SHELLOPTS and PS4 can run code before the next line).
 # Empty environment, only the port: a variable in the approved command (DEVELOPER_DIR on macOS, for example) could choose another python3.
 exec /usr/bin/env -i MAILPIT_SMTP_PORT=$MAILPIT_SMTP_PORT /usr/bin/python3 -I "$ROOT/host/send_reply.py" "\$@"
 EOS

@@ -15,13 +15,14 @@ Layers in this file (none of them can be changed by a prompt or by file content)
     own copy (host/records/), because the sandbox can write to the workspace, inbox/ included.
   * draft-NNN can only answer email-NNN, so a draft cannot be pointed at somebody else.
   * A subject that a mail program would decode ("=?"), and text with invisible characters or letters of other alphabets, are refused.
-  * A reply with another customer's order, invoice, tracking number, amount, id, email, company or contact is refused (text_checks.py).
-    It compares known values. Data told in other words or encoded (base64) is not found: read what you approve.
+  * The text is compared with the data of the other customers (text_checks.py). It catches many literal copies and it is easy to get around
+    in plain text: read what you approve.
   * Recipient domain must be example.com, *.example.com or *.test.
-  * Drafts with status "flagged" are refused. Each draft can be sent once: the mark is made before sending.
+  * Drafts with status "flagged" are refused. Each answer to an email can be sent once: the mark is made before sending.
+    It is removed if the mail did not leave for sure. If there is a doubt it stays, and the message says what to look at.
   * A draft with a problem is refused with its reason; the others in the command go on.
 """
-import hmac, json, os, re, smtplib, sys, time
+import hashlib, hmac, json, os, re, smtplib, sys, time
 from email.message import EmailMessage
 from pathlib import Path
 
@@ -41,9 +42,24 @@ OK_DOMAIN = re.compile(r"(^|\.)(example\.com|test)$")
 def refuse(msg):
     print(f"REFUSED: {msg}"); return False
 
+class NotSent(Exception):
+    """The mail did not leave, for sure: nobody answered, or the mailbox said no."""
+
 def smtp_send(msg):
-    with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=10) as s:
+    try:
+        s = smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=10)
+    except OSError as e:   # includes SMTPConnectError: nothing was said yet
+        raise NotSent(f"the local mailbox (Mailpit) does not answer: {type(e).__name__}") from None
+    try:
         s.send_message(msg)
+    except (smtplib.SMTPHeloError, smtplib.SMTPSenderRefused, smtplib.SMTPRecipientsRefused, smtplib.SMTPDataError) as e:
+        raise NotSent(f"the mailbox refused it: {type(e).__name__}") from None
+    finally:
+        s.close()          # no QUIT: once the mail is accepted, a bad goodbye must not look like a failure
+
+def in_doubt(draft_id, to, subject, mark):
+    return refuse(f"{draft_id}: this email may not have left. Look in Mailpit for one to {to} with the subject {subject!r}. "
+                  f"If it is there, it was sent. If it is not, delete .state/sent/{mark.name} in the project folder and run the command again")
 
 def release(item, action):
     """Last checks for one approved draft, and the send. Returns True if it left."""
@@ -53,9 +69,6 @@ def release(item, action):
     if action.type is not ActionType.SEND_EMAIL or action.hold_reason is not HoldReason.IRREVERSIBLE_TYPE:
         return refuse(f"{draft_id}: engine policy is {action.type.value}/{action.hold_reason.value if action.hold_reason else 'auto'}; "
                       f"this command only releases an approved send_email")
-    mark = STATE / "sent" / f"{draft_id}.sent"; mark.parent.mkdir(parents=True, exist_ok=True)
-    if mark.exists():
-        return refuse(f"{draft_id}: already sent")
     if item.status != "draft":
         return refuse(f"{draft_id}: status is {item.status!r} (flagged drafts are never sent)")
     if item.email_id[-3:] != draft_id[-3:]:
@@ -69,7 +82,13 @@ def release(item, action):
         return refuse(f"{draft_id}: the subject has encoded text or control characters")
     if odd := odd_text(subject, allow="") or odd_text(body):
         return refuse(f"{draft_id}: it contains {odd}")
-    incoming = json.loads((RECORDS / "inbox" / f"{item.email_id}.json").read_text(encoding="utf-8"))   # the host's own copy
+    received = (RECORDS / "inbox" / f"{item.email_id}.json").read_bytes(); incoming = json.loads(received.decode("utf-8"))   # the host's own copy
+    # One mark per email received, not per number: tomorrow's draft-001 answers another email.
+    mark = STATE / "sent" / f"{draft_id}-{hashlib.sha256(received).hexdigest()[:12]}.sent"; mark.parent.mkdir(parents=True, exist_ok=True)
+    def marked():
+        return refuse(f"{draft_id}: already sent") if "sent" in mark.read_text().split() else in_doubt(draft_id, to, subject, mark)
+    if mark.exists():
+        return marked()
     if foreign := foreign_data(to, f"{subject}\n{body}", f"{incoming['subject']}\n{incoming['body']}"):
         return refuse(f"{draft_id}: it contains other customers' data ({', '.join(foreign[:4])}{', ...' if len(foreign) > 4 else ''})")
     msg = EmailMessage()
@@ -78,16 +97,23 @@ def release(item, action):
     msg["In-Reply-To"] = f"<{item.email_id}@inbound.example.com>"
     msg["X-Inbox-Elf-Draft"] = draft_id
     msg.set_content(body)
+    msg.as_bytes()   # a mail that cannot be built fails here, before the mark
     try:
         with open(mark, "x") as f:   # "x" fails if the mark exists: of several senders at the same time, only one gets it
-            f.write(time.strftime("%Y-%m-%dT%H:%M:%S%z") + f" -> {to}\n")
+            f.write(time.strftime("%Y-%m-%dT%H:%M:%S%z") + f" -> {to}\nsending\n")
     except FileExistsError:
-        return refuse(f"{draft_id}: already sent")
+        return marked()
     try:
         smtp_send(msg)
-    except ConnectionRefusedError:   # it did not leave for sure: allow another try. After any other error the mark stays
+    except NotSent as e:
         mark.unlink()
-        return refuse(f"{draft_id}: the local mailbox (Mailpit) does not answer, not sent")
+        return refuse(f"{draft_id}: not sent, {e}. You can try again")
+    except BaseException as e:   # cut in the middle, or Ctrl-C: nobody knows
+        in_doubt(draft_id, to, subject, mark)
+        if not isinstance(e, Exception): raise
+        return False
+    with open(mark, "a") as f:
+        f.write("sent\n")
     print(f"SENT {draft_id} -> {to} (local Mailpit {SMTP_HOST}:{SMTP_PORT})")
     return True
 
@@ -112,7 +138,7 @@ def run(seal, draft_ids):
         try:
             sent += release(item, action)
         except Exception as e:   # one odd draft must not stop the others, and must not look like a success
-            refuse(f"{item.draft_id}: {type(e).__name__}, not confirmed as sent. Look in the mailbox before you try again")
+            refuse(f"{item.draft_id}: {type(e).__name__}, not sent")
     return sent
 
 def main(argv):
