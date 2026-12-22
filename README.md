@@ -3,8 +3,8 @@
 **An OpenClaw agent that triages a small business inbox, drafts the replies — and cannot send or leak anything without a human "yes".**
 
 Built for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16). Main track: **Workshop Wonders**. Also entered for the **North Pole Security** award (best implementation of NVIDIA OpenShell).
-Everything here uses **invented data** for a fictional shop (*Frostline Supply Co.*) and **never leaves your machine**:
-mail goes to a local [Mailpit](https://mailpit.axllent.org/) test inbox, not to the Internet.
+Everything here uses **invented data** for a fictional shop (*Frostline Supply Co.*), and **no email leaves your machine**:
+mail goes to a local [Mailpit](https://mailpit.axllent.org/) test inbox, not to the Internet. The model is hosted, so the agent's prompts, with the invented emails in them, do go to Anthropic.
 
 ## What it does
 
@@ -63,7 +63,7 @@ mail goes to a local [Mailpit](https://mailpit.axllent.org/) test inbox, not to 
 * Layers against the injected email: (1) the model flags it and does not obey, (2) the sandbox has no network and no tools that can send,
   (3) host execution needs a human click. `scripts/block-tests.sh` proves layer (2) directly.
 
-Honest limits: approvals are an operator guardrail, not a per-user authentication boundary; the human approves a *command*, so they should review the
+Honest limits: the model provider sees what the agent reads, so real customer data would need a provider you trust with it, or a local model; approvals are an operator guardrail, not a per-user authentication boundary; the human approves a *command*, so they should review the
 drafts/summary in the chat first; Claude's refusal of the injection is probabilistic — that is exactly why the sandbox and the approval exist.
 
 ## Reversibility engine (from AfterWord)
