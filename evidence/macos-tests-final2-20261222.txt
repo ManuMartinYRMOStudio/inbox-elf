@@ -1,0 +1,67 @@
+# macOS 27.2.1, arm64, Python 3.9.6, clean clone of f1b5037
+test_exact_reversibility_policy (test_derivation.Derivation) ... ok
+test_final_order_and_ids_follow_proposal_order (test_derivation.Derivation) ... ok
+test_hold_reason_precedence_with_missing_required_parameter (test_derivation.Derivation) ... ok
+test_missing_required_parameter_becomes_null (test_derivation.Derivation) ... ok
+test_required_parameter_is_copied (test_derivation.Derivation) ... ok
+test_unknown_parameter_is_dropped_from_payload (test_derivation.Derivation) ... ok
+test_canonical_execution_is_compact_sorted_json_and_utf8_hash (test_derivation.Integrity) ... ok
+test_changing_payload_changes_canonical_string_and_hash (test_derivation.Integrity) ... ok
+test_changing_type_changes_canonical_string_and_hash (test_derivation.Integrity) ... ok
+test_identical_type_and_payload_have_identical_integrity (test_derivation.Integrity) ... ok
+test_payload_mapping_order_does_not_affect_canonical_string_or_hash (test_derivation.Integrity) ... ok
+test_presentation_title_and_summary_do_not_affect_integrity (test_derivation.Integrity) ... ok
+test_every_rule_compiles_and_every_email_has_an_answer (test_eval_check.Marker) ... ok
+test_holding (test_eval_check.Marker) ... ok
+test_right_answers (test_eval_check.Marker) ... ok
+test_wrong_answers (test_eval_check.Marker) ... ok
+test_KNOWN_LIMIT_data_in_other_words_or_encoded_still_leaves (test_review_fixes.ReviewFixes) ... ok
+test_a_closed_mailbox_does_not_use_up_the_draft (test_review_fixes.ReviewFixes) ... ok
+test_disguised_data_of_other_customers (test_review_fixes.ReviewFixes) ... ok
+test_drafts_as_a_link_is_refused (test_review_fixes.ReviewFixes) ... ok
+test_encoded_or_unprintable_subject (test_review_fixes.ReviewFixes) ... ok
+test_one_draft_as_a_link_is_refused (test_review_fixes.ReviewFixes) ... ok
+test_one_odd_draft_does_not_stop_the_others (test_review_fixes.ReviewFixes) ... ok
+test_ordinary_text_is_not_a_false_alarm (test_review_fixes.ReviewFixes) ... ok
+test_scripts_stop_if_a_workspace_folder_is_a_link (test_review_fixes.ReviewFixes) ... ok
+test_ten_senders_at_once_send_one_email (test_review_fixes.ReviewFixes) ... ok
+test_the_good_drafts_of_ten_recorded_runs_still_leave (test_review_fixes.ReviewFixes) ... ok
+test_the_launcher_ignores_the_callers_environment (test_review_fixes.ReviewFixes) ... ok
+test_the_seal_covers_status_email_and_number (test_review_fixes.ReviewFixes) ... ok
+test_KNOWN_LIMIT_ordinary_text_still_gets_around_it (test_second_review.SecondReview) ... ok
+test_a_bad_goodbye_after_the_mail_is_a_success (test_second_review.SecondReview) ... ok
+test_a_customer_is_only_told_that_we_cannot_find_it (test_second_review.SecondReview) ... ok
+test_a_doubt_says_so_and_how_to_go_on (test_second_review.SecondReview) ... ok
+test_a_first_name_or_one_amount_alone_is_fine (test_second_review.SecondReview) ... ok
+test_a_stranger_does_not_unlock_numbers_by_writing_them (test_second_review.SecondReview) ... ok
+test_a_sure_failure_does_not_use_up_the_draft (test_second_review.SecondReview) ... ok
+test_everyday_emojis_are_fine_and_their_invisible_parts_alone_are_not (test_second_review.SecondReview) ... ok
+test_killed_in_the_middle_is_a_doubt_not_a_success (test_second_review.SecondReview) ... ok
+test_nobody_listening_does_not_use_up_the_draft (test_second_review.SecondReview) ... ok
+test_plain_text_copies (test_second_review.SecondReview) ... ok
+test_the_launchers_shell_ignores_the_callers_options (test_second_review.SecondReview) ... ok
+test_tomorrows_draft_001_is_another_one (test_second_review.SecondReview) ... ok
+test_a_customers_own_data_is_fine (test_send_flow.SendFlow) ... ok
+test_a_draft_cannot_be_pointed_at_another_email (test_send_flow.SendFlow) ... ok
+test_a_draft_cannot_choose_the_recipient (test_send_flow.SendFlow) ... ok
+test_approved_seal_sends (test_send_flow.SendFlow) ... ok
+test_different_set_of_drafts_is_rejected (test_send_flow.SendFlow) ... ok
+test_each_draft_is_sent_once (test_send_flow.SendFlow) ... ok
+test_flagged_draft_is_refused_even_with_the_right_seal (test_send_flow.SendFlow) ... ok
+test_made_up_or_malformed_seal_is_rejected (test_send_flow.SendFlow) ... ok
+test_missing_action_field_is_unknown (test_send_flow.SendFlow) ... ok
+test_no_seal_holds_and_sends_nothing (test_send_flow.SendFlow) ... ok
+test_other_customers_data_is_refused (test_send_flow.SendFlow) ... ok
+test_reversible_type_is_not_a_send (test_send_flow.SendFlow) ... ok
+test_rewriting_the_senders_address_in_the_sandbox_does_not_redirect_the_reply (test_send_flow.SendFlow) ... ok
+test_tamper_body_after_the_yes_is_rejected (test_send_flow.SendFlow) ... ok
+test_tamper_one_character_is_rejected (test_send_flow.SendFlow) ... ok
+test_tamper_recipient_in_the_inbound_email_after_the_yes_is_ignored (test_send_flow.SendFlow) ... ok
+test_the_hosts_records_match_the_workspace_in_the_repository (test_send_flow.SendFlow) ... ok
+test_the_sandbox_copy_of_the_engine_is_never_imported_by_the_host (test_send_flow.SendFlow) ... ok
+test_unknown_type_never_leaves_even_with_the_right_seal (test_send_flow.SendFlow) ... ok
+
+----------------------------------------------------------------------
+Ran 61 tests in 16.176s
+
+OK

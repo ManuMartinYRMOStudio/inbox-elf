@@ -1,0 +1,27 @@
+# Ubuntu 24.04.5 LTS, aarch64, kernel 7.0.14-linuxkit, GNU bash, version 5.2.21(1)-release (aarch64-unknown-linux-gnu)
+# code: 6dcff78
+== tests
+----------------------------------------------------------------------
+Ran 61 tests in 5.886s
+
+OK
+== launcher of the code before this fix (on Ubuntu, sh is dash)
+#!/bin/sh
+SHELLOPTS + PS4: nothing ran
+BASH_ENV: nothing ran
+function named exec: nothing ran
+== control: the same launcher started by bash without -p
+#!/bin/bash
+SHELLOPTS + PS4: the command inside PS4 RAN
+BASH_ENV: the script RAN
+function named exec: it RAN
+== launcher now
+#!/bin/bash -p
+SHELLOPTS + PS4: nothing ran
+BASH_ENV: nothing ran
+function named exec: nothing ran
+== launcher now, normal use (no seal: it must hold, not fail)
+draft      type        reversible  decision
+draft-001  unknown     unknown     HOLD (unknown_type)
+HELD: sending is irreversible. A human must approve; seal of what would be sent: bb9b0410fe10a1f6
+exit 1
