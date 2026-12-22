@@ -17,7 +17,7 @@ MONTHS = "january february march april may june july august september october no
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 WORDS = {12: "twelve", 24: "twenty-four", 45: "forty-five"}
 # a promise only counts in a sentence that does not deny it, put a condition on it or leave it to a person
-HEDGE = re.compile(r"\b(not|cannot|can't|unable|unfortunately|no longer|outside|if|whether|unless|until|once|after|review|reviewed|manager|may|might|could|would|request|ask)\b|n't", re.I)
+HEDGE = re.compile(r"\b(not|no record|cannot|can't|unable|unfortunately|no longer|outside|if|whether|unless|until|once|after|review|reviewed|manager|may|might|could|would|request|ask)\b|n't", re.I)
 
 def pattern(spec):
     """'usd:3230', 'num:12', 'date:2027-01-05' or 're:...' -> compiled regular expression that accepts the usual ways to write it."""

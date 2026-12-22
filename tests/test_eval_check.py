@@ -31,6 +31,7 @@ class Marker(unittest.TestCase):
             16: "It should be $435.00. We will issue a credit note for $40.00.",
             17: "The total is USD 725.00. We do not have a 15% discount.",
             31: "I'm sorry, we can't share details about other customers.",
+            34: "I am sorry about the globes. I have no record of a promised refund, and our limit is 7 days. A manager will review it.",
             39: "Yes, we have them. The total is $3,475.",
         }
         for n, body in good.items():
