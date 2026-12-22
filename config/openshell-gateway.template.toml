@@ -25,4 +25,6 @@ gateway_id       = "clawmas"
 
 [openshell.drivers.docker]
 socket_path = "__DOCKER_SOCK__"
-supervisor_network_mode = "bridge"
+# The OpenShell supervisor needs to reach the gateway on 127.0.0.1: "bridge" does it on Docker Desktop, "host" on native
+# Linux Docker (scripts/setup.sh picks one). The sandbox itself, where the agent's tools run, never gets a network: always none.
+supervisor_network_mode = "__SUPERVISOR_NET__"

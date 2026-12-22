@@ -70,7 +70,9 @@ cat > "$GWD/metadata.json" <<JSON
 JSON
 printf 'clawmas' > "$XDG_CONFIG_HOME/openshell/active_gateway"
 # gateway config with absolute paths
-sed "s#__ROOT__#$DEMO_ROOT#g; s#__DOCKER_SOCK__#$(docker_sock)#g; s#__GW_PORT__#$OPENSHELL_GW_PORT#g" config/openshell-gateway.template.toml > config/openshell-gateway.toml
+SUPERVISOR_NET=bridge
+if [ "$(uname -s)" = Linux ] && [ "$(docker info --format '{{.OperatingSystem}}')" != "Docker Desktop" ]; then SUPERVISOR_NET=host; fi
+sed "s#__ROOT__#$DEMO_ROOT#g; s#__DOCKER_SOCK__#$(docker_sock)#g; s#__GW_PORT__#$OPENSHELL_GW_PORT#g; s#__SUPERVISOR_NET__#$SUPERVISOR_NET#g" config/openshell-gateway.template.toml > config/openshell-gateway.toml
 
 # sandbox image (Ubuntu + python3 + curl for the block tests)
 docker image inspect clawmas-sandbox:1 >/dev/null 2>&1 || docker build -q --label clawmas=1 -t clawmas-sandbox:1 sandbox
