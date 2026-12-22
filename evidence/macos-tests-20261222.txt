@@ -1,4 +1,4 @@
-# ./scripts/test.sh  (2026-12-22 01:28 UTC, macOS 27.2.1, arm64, Python 3.9.6)
+# ./scripts/test.sh  (2026-12-22 02:07 UTC, macOS 27.2.1, arm64, Python 3.9.6)
 test_exact_reversibility_policy (test_derivation.Derivation) ... ok
 test_final_order_and_ids_follow_proposal_order (test_derivation.Derivation) ... ok
 test_hold_reason_precedence_with_missing_required_parameter (test_derivation.Derivation) ... ok
@@ -27,7 +27,7 @@ test_the_sandbox_copy_of_the_engine_is_never_imported_by_the_host (test_send_flo
 test_unknown_type_never_leaves_even_with_the_right_seal (test_send_flow.SendFlow) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 0.041s
+Ran 26 tests in 0.040s
 
 OK
 exit=0

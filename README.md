@@ -146,9 +146,9 @@ containers/images created by this project are `clawmas-*` / `quay.io`/`nvcr.io` 
 | `block-tests.sh`: network and file access denied | ✅ | ✅ | ✅ |
 | Seal and `send-reply` against Mailpit | ✅ | ✅ | ✅ |
 | Full chat flow with a **scripted stand-in for the model** (drafts, approval card, click, 7 replies) | ✅ | ✅ | ✅ (the browser script needed longer waits: the machine is emulated) |
-| Full chat flow with **Claude** | ✅ on 19 and 21 December 2026, before the Linux changes | ❌ not tested | ❌ not tested |
+| Full chat flow with **Claude** | ✅ twice, from a fresh clone and a new profile | ❌ not tested | ❌ not tested |
 
-Everything except the last row was run on 22 December 2026 with OpenShell v0.1.12 and Mailpit v1.35.1. OpenClaw and its OpenShell plugin were 2026.12.16 on macOS and 2026.12.17 on Linux.
+Everything was run on 22 December 2026 with OpenShell v0.1.12 and Mailpit v1.35.1. OpenClaw and its OpenShell plugin were 2026.12.16 on macOS and 2026.12.17 on Linux.
 On Linux nobody has logged in to Claude Code yet: there we only checked that `demo.sh`, `start.sh` and `setup.sh` say clearly that the login is missing.
 Both Linux systems ran on a Mac (Docker Desktop and an emulated virtual machine), not on a physical Linux computer. Other distributions and Intel Macs are not tested.
 On macOS the sandbox image was the one already built on 19 December. The outputs are in `evidence/` (`linux-*` and `macos-*`).
