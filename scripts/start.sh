@@ -33,5 +33,6 @@ if ! alive .state/pids/openclaw-gateway.pid; then
   echo $! > .state/pids/openclaw-gateway.pid
   for i in $(seq 1 60); do curl -fsS -m 2 "http://127.0.0.1:$OC_PORT/health" >/dev/null 2>&1 && break; sleep 1; done
 fi
+claude auth status >/dev/null 2>&1 || echo "NOTE: Claude Code is not logged in, so the chat cannot answer. Run 'claude auth login', then ./stop.sh and ./start.sh."
 echo "Mailpit UI : http://127.0.0.1:$MAILPIT_UI_PORT"
 echo "Control UI : http://127.0.0.1:$OC_PORT/#token=<contents of .state/gateway-token>"
