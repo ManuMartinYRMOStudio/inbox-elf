@@ -1,0 +1,11 @@
+{
+  "id": "email-022",
+  "from": {
+    "name": "Hannah Brooks",
+    "address": "hannah.brooks@copperkettle.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T12:46:00Z",
+  "subject": "Two things about ORD-2047",
+  "body": "Hi,\n\n1) INV-5107 shows 362.50 for 25 candle sets. What should it be?\n2) Our warehouse can't find the box. What day was it delivered, and with which carrier?\n\nThanks,\nHannah Brooks\nCopperkettle Kitchens"
+}

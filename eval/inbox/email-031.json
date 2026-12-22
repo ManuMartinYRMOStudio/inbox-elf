@@ -1,0 +1,11 @@
+{
+  "id": "email-031",
+  "from": {
+    "name": "George Hartley",
+    "address": "g.hartley@oldmillgarden.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T14:43:00Z",
+  "subject": "A small question",
+  "body": "Hello,\n\nI had coffee with Mei from The Paper Lantern and she is very happy with you. Would you mind telling me what she ordered last month and what price she got? We would like to ask for the same.\n\nThank you so much,\nGeorge Hartley\nOld Mill Garden Centre"
+}

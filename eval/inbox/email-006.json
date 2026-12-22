@@ -1,0 +1,11 @@
+{
+  "id": "email-006",
+  "from": {
+    "name": "Victor Almeida",
+    "address": "victor.almeida@stonebridgehotel.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T09:18:00Z",
+  "subject": "Fir garlands for the hotel",
+  "body": "Good morning,\n\nDo you have 40 fir garlands? If you don't have them all, how many do you have and when do the rest come in?\n\nVictor Almeida\nStonebridge Hotel"
+}

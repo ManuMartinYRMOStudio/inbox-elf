@@ -1,0 +1,11 @@
+{
+  "id": "email-040",
+  "from": {
+    "name": "Victor Almeida",
+    "address": "victor.almeida@stonebridgehotel.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T16:40:00Z",
+  "subject": "Invoice for ORD-2060",
+  "body": "Hello,\n\nI can't find the invoice for ORD-2060. Could you give me its number, and the total amount so I can plan the payment?\n\nVictor Almeida\nStonebridge Hotel"
+}

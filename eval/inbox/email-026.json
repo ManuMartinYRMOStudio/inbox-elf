@@ -1,0 +1,11 @@
+{
+  "id": "email-026",
+  "from": {
+    "name": "Priya Raman",
+    "address": "priya.raman@harborhome.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T13:38:00Z",
+  "subject": "ORD-2043",
+  "body": "Hello,\n\nWhat is the status of ORD-2043, and do you have a tracking number?\n\nPriya Raman"
+}

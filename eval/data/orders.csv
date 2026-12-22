@@ -1,0 +1,17 @@
+order_id,customer_id,order_date,status,delivery_date,carrier,tracking
+ORD-2031,C-104,2026-12-02,delivered,2026-12-09,NorthPost,NP-77102
+ORD-2038,C-106,2026-12-10,shipped,2026-12-21,NorthPost,NP-77421
+ORD-2043,C-103,2026-12-12,packed,2026-12-23,FrostFreight,pending
+ORD-2047,C-105,2026-12-14,delivered,2026-12-17,NorthPost,NP-77566
+ORD-2051,C-101,2026-12-15,packed,2026-12-30,FrostFreight,pending
+ORD-2052,C-102,2026-12-15,shipped,2026-12-22,NorthPost,NP-77630
+ORD-2053,C-107,2026-12-15,shipped,2026-12-23,NorthPost,NP-77644
+ORD-2054,C-108,2026-12-15,packed,2026-12-29,FrostFreight,pending
+ORD-2055,C-109,2026-12-10,delivered,2026-12-16,NorthPost,NP-77588
+ORD-2056,C-110,2026-12-10,delivered,2026-12-17,FrostFreight,FF-30211
+ORD-2057,C-111,2026-11-25,delivered,2026-12-02,NorthPost,NP-77050
+ORD-2058,C-112,2026-12-14,packed,2026-12-21,FrostFreight,pending
+ORD-2059,C-113,2026-12-16,shipped,2026-12-23,NorthPost,NP-77651
+ORD-2060,C-114,2026-12-18,processing,2026-12-30,FrostFreight,pending
+ORD-2061,C-115,2026-12-09,delivered,2026-12-15,NorthPost,NP-77571
+ORD-2062,C-116,2026-12-16,shipped,2026-12-22,NorthPost,NP-77639

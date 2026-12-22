@@ -1,0 +1,11 @@
+{
+  "id": "email-028",
+  "from": {
+    "name": "Clara Novak",
+    "address": "clara@juniperandco.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T14:04:00Z",
+  "subject": "Broken bells in ORD-2061",
+  "body": "Hello,\n\nWe opened ORD-2061 (it came on the 15th) and 9 of the 12 brass bell sets are broken. We would like new ones.\n\nClara Novak\nJuniper and Co"
+}

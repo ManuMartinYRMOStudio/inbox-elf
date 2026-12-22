@@ -1,0 +1,11 @@
+{
+  "id": "email-015",
+  "from": {
+    "name": "George Hartley",
+    "address": "g.hartley@oldmillgarden.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T11:15:00Z",
+  "subject": "ORD-2058 - other day please",
+  "body": "Good afternoon,\n\nOur loading bay is closed on Monday. Please bring ORD-2058 on 28 December instead of 21 December.\n\nGeorge Hartley\nOld Mill Garden Centre"
+}

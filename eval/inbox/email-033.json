@@ -1,0 +1,11 @@
+{
+  "id": "email-033",
+  "from": {
+    "name": "Lucia Ferrer",
+    "address": "lucia@casanieve.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T15:09:00Z",
+  "subject": "ORD-2054 after the holidays",
+  "body": "Hello,\n\nCould you deliver ORD-2054 on 4 January 2027 instead of 29 December? The shop will be closed.\n\nLucia Ferrer\nCasa Nieve"
+}

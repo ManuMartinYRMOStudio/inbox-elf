@@ -1,0 +1,11 @@
+{
+  "id": "email-039",
+  "from": {
+    "name": "Tom Okonjo",
+    "address": "tom@northernlight-candles.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T16:27:00Z",
+  "subject": "Candle sets for January",
+  "body": "Hi,\n\nCan you supply 250 Aurora Candle Sets right now, and at what total price?\n\nTom Okonjo\nNorthern Light Candles"
+}

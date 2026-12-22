@@ -1,0 +1,11 @@
+{
+  "id": "email-021",
+  "from": {
+    "name": "Priya Raman",
+    "address": "priya.raman@harborhome.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T12:33:00Z",
+  "subject": "80 ornament boxes",
+  "body": "Hi,\n\nWe are planning a sale and need 80 Pinecone Ornament Boxes. Do you have them? If not, when?\n\nPriya Raman\nHarbor Home Store"
+}

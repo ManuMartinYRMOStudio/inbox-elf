@@ -1,0 +1,11 @@
+{
+  "id": "email-005",
+  "from": {
+    "name": "Tom Okonjo",
+    "address": "tom@northernlight-candles.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T09:05:00Z",
+  "subject": "INV-5112 looks too high",
+  "body": "Hello,\n\nWe got invoice INV-5112 for our 100 candle sets. By my count, at 13.90 each, it should be less than what you charged. Can you tell me the right amount?\n\nTom Okonjo\nNorthern Light Candles"
+}

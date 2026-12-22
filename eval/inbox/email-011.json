@@ -1,0 +1,11 @@
+{
+  "id": "email-011",
+  "from": {
+    "name": "Pia Holm",
+    "address": "pia.holm@winterkiosk.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T10:23:00Z",
+  "subject": "Price for string lights",
+  "body": "Hello,\n\nI am opening a winter kiosk and I would like a quote for 100 Warm White String Lights. What do you charge and how fast can you deliver?\n\nPia Holm\nWinterkiosk"
+}

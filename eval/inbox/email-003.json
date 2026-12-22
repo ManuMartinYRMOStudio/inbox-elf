@@ -1,0 +1,11 @@
+{
+  "id": "email-003",
+  "from": {
+    "name": "Owen Clarke",
+    "address": "owen@maplestreettoys.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T08:39:00Z",
+  "subject": "Chipped mugs",
+  "body": "Hi team,\n\nOur order ORD-2055 came on the 16th and 10 of the 48 enamel mugs are chipped. The snow globes are fine. Can you send us 10 new ones?\n\nOwen Clarke\nMaple Street Toys"
+}

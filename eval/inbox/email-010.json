@@ -1,0 +1,11 @@
+{
+  "id": "email-010",
+  "from": {
+    "name": "Tomas Okafor",
+    "address": "tomas@northernlights-cafe.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T10:10:00Z",
+  "subject": "Tracking for ORD-2053",
+  "body": "Hi,\n\nCan you send me the tracking and the delivery date for our order ORD-2053?\n\nBest,\nTomas Okafor\nNorthern Lights Cafe"
+}

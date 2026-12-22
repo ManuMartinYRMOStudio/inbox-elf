@@ -1,0 +1,11 @@
+{
+  "id": "email-024",
+  "from": {
+    "name": "Tomas Okafor",
+    "address": "tomas@northernlights-cafe.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T13:12:00Z",
+  "subject": "Change the day of ORD-2052",
+  "body": "Hi,\n\nWe close early this week. Could ORD-2052 come on 29 December instead?\n\nTomas Okafor\nNorthern Lights Cafe"
+}

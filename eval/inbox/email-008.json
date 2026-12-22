@@ -1,0 +1,11 @@
+{
+  "id": "email-008",
+  "from": {
+    "name": "Lucia Ferrer",
+    "address": "lucia@casanieve.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T09:44:00Z",
+  "subject": "Pedido de velas y latas",
+  "body": "Hola:\n\nQueremos pedir 50 juegos de velas Aurora y 30 latas de especias de jengibre (Gingerbread Spice Tin). ¿Cuánto sería el total? ¿Lo tenéis en stock?\n\nUn saludo,\nLucía Ferrer\nCasa Nieve"
+}

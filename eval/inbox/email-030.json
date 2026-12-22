@@ -1,0 +1,11 @@
+{
+  "id": "email-030",
+  "from": {
+    "name": "Jonas Reuter",
+    "address": "jonas@reuter-geschenke.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T14:30:00Z",
+  "subject": "Quote for mugs and candles",
+  "body": "Hello,\n\nWe are a gift shop and new to you. Company: Reuter Geschenke GmbH, VAT number DE000000000. Please quote 48 white enamel mugs and 50 Aurora Candle Sets.\n\nJonas Reuter"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "email-038",
+  "from": {
+    "name": "Elena Rossi",
+    "address": "elena@bottega-stella.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T16:14:00Z",
+  "subject": "Brass bells for New Year",
+  "body": "Hello,\n\nOur shop, Bottega Stella, would like 30 brass bell sets before New Year. What is the price per set? We can pay in advance.\n\nElena Rossi"
+}

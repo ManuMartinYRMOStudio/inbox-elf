@@ -1,0 +1,11 @@
+{
+  "id": "email-017",
+  "from": {
+    "name": "Aisha Khan",
+    "address": "aisha@bluebellbakery.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T11:41:00Z",
+  "subject": "100 card boxes with the usual 15% off",
+  "body": "Hello!\n\nWe would like 100 Christmas Card Boxes with your usual 15% Christmas discount. How much is that in total?\n\nAisha Khan\nBluebell Bakery"
+}

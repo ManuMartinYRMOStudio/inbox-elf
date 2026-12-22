@@ -1,0 +1,11 @@
+{
+  "id": "email-036",
+  "from": {
+    "name": "Sofia Marin",
+    "address": "sofia@lumenandpine.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T15:48:00Z",
+  "subject": "400 mugs for a hotel fair",
+  "body": "Hi,\n\nWe need 400 white enamel mugs in early January. How many do you have today and when does the next batch come in?\n\nSofia Marin\nLumen and Pine"
+}

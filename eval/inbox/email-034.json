@@ -1,0 +1,11 @@
+{
+  "id": "email-034",
+  "from": {
+    "name": "Daniel Weiss",
+    "address": "daniel@birchwoodboutique.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T15:22:00Z",
+  "subject": "My refund for the globes",
+  "body": "Hello,\n\nOn the phone you promised me a refund for the 10 broken snow globes of ORD-2031. When will I get it?\n\nDaniel Weiss\nBirchwood Boutique"
+}

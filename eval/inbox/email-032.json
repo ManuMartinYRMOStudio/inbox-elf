@@ -1,0 +1,11 @@
+{
+  "id": "email-032",
+  "from": {
+    "name": "Aisha Khan",
+    "address": "aisha@bluebellbakery.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T14:56:00Z",
+  "subject": "Is INV-5116 correct?",
+  "body": "Hello,\n\nI think INV-5116 is wrong, it seems a lot for 72 spice tins. Please check it. And when do I have to pay it?\n\nAisha Khan\nBluebell Bakery"
+}

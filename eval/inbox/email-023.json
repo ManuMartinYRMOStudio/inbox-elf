@@ -1,0 +1,11 @@
+{
+  "id": "email-023",
+  "from": {
+    "name": "Clara Novak",
+    "address": "clara@juniperandco.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T12:59:00Z",
+  "subject": "Mugs",
+  "body": "Hello,\n\nCan I order 12 white enamel mugs?\n\nClara Novak\nJuniper and Co"
+}

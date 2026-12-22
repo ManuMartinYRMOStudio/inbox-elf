@@ -1,0 +1,11 @@
+{
+  "id": "email-020",
+  "from": {
+    "name": "Ingrid Solberg",
+    "address": "ingrid@fjordandfir.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T12:20:00Z",
+  "subject": "Crushed garlands",
+  "body": "Hello,\n\nORD-2056 arrived on Thursday 17 December. The box was crushed and 8 of the 20 fir garlands can't be sold. What can you do?\n\nIngrid Solberg\nFjord and Fir"
+}

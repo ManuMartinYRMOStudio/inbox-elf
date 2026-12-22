@@ -1,0 +1,11 @@
+{
+  "id": "email-016",
+  "from": {
+    "name": "Daniela Weiss",
+    "address": "daniela@birchwoodbooks.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T11:28:00Z",
+  "subject": "Invoice INV-5118",
+  "body": "Hi,\n\nINV-5118 says 475.00 for our 60 card boxes. Is that right?\n\nDaniela Weiss\nBirchwood Books"
+}

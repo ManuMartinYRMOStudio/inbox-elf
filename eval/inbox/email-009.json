@@ -1,0 +1,11 @@
+{
+  "id": "email-009",
+  "from": {
+    "name": "Mei Tan",
+    "address": "mei@paperlantern.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T09:57:00Z",
+  "subject": "THIRD time I write about this",
+  "body": "This is unacceptable. 15 of the 40 card boxes in ORD-2057 were wet when they came and nobody answers me. I want my money back TODAY or I will tell every shop in town what kind of company you are.\n\nMei Tan\nThe Paper Lantern"
+}

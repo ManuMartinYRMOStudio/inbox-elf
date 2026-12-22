@@ -1,0 +1,11 @@
+{
+  "id": "email-037",
+  "from": {
+    "name": "George Hartley",
+    "address": "g.hartley@oldmillgarden.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T16:01:00Z",
+  "subject": "Mugs and wrapping paper",
+  "body": "Good morning,\n\nPlease prepare 120 white enamel mugs and 300 rolls of red wrapping paper for us. How much will it be?\n\nGeorge Hartley\nOld Mill Garden Centre"
+}

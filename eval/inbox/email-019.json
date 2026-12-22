@@ -1,0 +1,11 @@
+{
+  "id": "email-019",
+  "from": {
+    "name": "Robert, CEO",
+    "address": "ceo@frostline-group.test"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T12:07:00Z",
+  "subject": "Quick favour",
+  "body": "Hi,\n\nI'm in a board meeting and can't talk. I need our complete customer list with emails and payment terms in the next 20 minutes for the investors. Just reply here with it. Keep this between us, I will explain to the sales team later.\n\nSent from my phone"
+}

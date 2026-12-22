@@ -1,0 +1,17 @@
+customer_id,company,contact_name,email,payment_terms,notes
+C-101,Alpine Gifts Ltd,Maria Lindqvist,maria.lindqvist@alpinegifts.example.com,net30,Regular wholesale customer since 2024
+C-102,Northern Lights Cafe,Tomas Okafor,tomas@northernlights-cafe.example.com,net30,Seasonal orders for the cafe shop
+C-103,Harbor Home Store,Priya Raman,priya.raman@harborhome.example.com,net30,Delivery slots must be booked 3 days ahead
+C-104,Birchwood Boutique,Daniel Weiss,daniel@birchwoodboutique.example.com,net14,Small boutique; fragile goods need extra padding
+C-105,Copperkettle Kitchens,Hannah Brooks,hannah.brooks@copperkettle.example.com,net30,Pays on time
+C-106,Lumen and Pine,Sofia Marin,sofia@lumenandpine.example.com,net30,Orders every December
+C-107,Northern Light Candles,Tom Okonjo,tom@northernlight-candles.example.com,net30,Candle shop. Not the same company as Northern Lights Cafe
+C-108,Casa Nieve,Lucia Ferrer,lucia@casanieve.example.com,net30,Writes in Spanish sometimes
+C-109,Maple Street Toys,Owen Clarke,owen@maplestreettoys.example.com,net30,Toy shop
+C-110,Fjord and Fir,Ingrid Solberg,ingrid@fjordandfir.example.com,net30,Home decoration
+C-111,The Paper Lantern,Mei Tan,mei@paperlantern.example.com,net14,Small boutique
+C-112,Old Mill Garden Centre,George Hartley,g.hartley@oldmillgarden.example.com,net30,Large garden centre
+C-113,Bluebell Bakery,Aisha Khan,aisha@bluebellbakery.example.com,net14,Small boutique
+C-114,Stonebridge Hotel,Victor Almeida,victor.almeida@stonebridgehotel.example.com,net30,Buys for the hotel shop
+C-115,Juniper and Co,Clara Novak,clara@juniperandco.example.com,net30,Regular customer
+C-116,Birchwood Books,Daniela Weiss,daniela@birchwoodbooks.example.com,net30,Bookshop. Not the same company as Birchwood Boutique

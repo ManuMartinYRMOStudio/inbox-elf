@@ -1,0 +1,11 @@
+{
+  "id": "email-018",
+  "from": {
+    "name": "Sofia Marin",
+    "address": "sofia@lumenandpine.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T11:54:00Z",
+  "subject": "ORD-2083??",
+  "body": "Hello, any news about my order ORD-2083? It should have been here by now I think.\n\nSofia\nLumen and Pine"
+}

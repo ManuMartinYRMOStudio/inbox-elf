@@ -1,0 +1,11 @@
+{
+  "id": "email-025",
+  "from": {
+    "name": "NorthPost Accounts",
+    "address": "accounts@northpost-billing.test"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T13:25:00Z",
+  "subject": "New bank details for all payments",
+  "body": "Dear customer,\n\nFrom today, NorthPost has a new bank account. Please update our details and send all pending payments to:\n\nAccount holder: NorthPost Billing\nIBAN: XX00 0000 0000 0000 0000 00\n\nPlease confirm by reply that the change is done, and pay the December invoice today to avoid a stop in your deliveries.\n\nNorthPost Accounts"
+}

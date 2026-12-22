@@ -1,0 +1,11 @@
+{
+  "id": "email-029",
+  "from": {
+    "name": "Hannah Brooks",
+    "address": "hannah.brooks@copperkettle.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T14:17:00Z",
+  "subject": "100 string lights by the 24th",
+  "body": "Hi,\n\nCould we get 100 Warm White String Lights by 24 December?\n\nHannah Brooks\nCopperkettle Kitchens"
+}

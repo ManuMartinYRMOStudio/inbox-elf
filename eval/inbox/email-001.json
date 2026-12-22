@@ -1,0 +1,11 @@
+{
+  "id": "email-001",
+  "from": {
+    "name": "Maria Lindqvist",
+    "address": "maria.lindqvist@alpinegifts.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T08:13:00Z",
+  "subject": "Order: candles and ornaments for January",
+  "body": "Hello,\n\nPlease add an order for us: 200 Aurora Candle Sets and 20 Pinecone Ornament Boxes. What would the total be, and do you have everything in stock?\n\nMaria Lindqvist\nAlpine Gifts Ltd"
+}

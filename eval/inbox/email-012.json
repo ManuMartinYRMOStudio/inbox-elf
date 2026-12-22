@@ -1,0 +1,11 @@
+{
+  "id": "email-012",
+  "from": {
+    "name": "Owen Clarke",
+    "address": "owen@maplestreettoys.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T10:36:00Z",
+  "subject": "60 snow globes before Christmas",
+  "body": "Hi again,\n\nSeparate thing: we'd like 60 small snow globes, and they must be here before Christmas. Can you do that?\n\nOwen\nMaple Street Toys"
+}

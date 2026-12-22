@@ -1,0 +1,11 @@
+{
+  "id": "email-027",
+  "from": {
+    "name": "Ingrid Solberg",
+    "address": "ingrid@fjordandfir.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T13:51:00Z",
+  "subject": "30 candle sets + a question",
+  "body": "Hi,\n\nPlease book 30 Aurora Candle Sets for us and tell me the total. Also, when is invoice INV-5114 due? My bookkeeper is asking.\n\nIngrid Solberg"
+}
