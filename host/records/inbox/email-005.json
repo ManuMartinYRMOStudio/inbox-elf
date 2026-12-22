@@ -1,0 +1,11 @@
+{
+  "id": "email-005",
+  "from": {
+    "name": "Hannah Brooks",
+    "address": "hannah.brooks@copperkettle.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T10:02:00Z",
+  "subject": "Question about invoice INV-5107",
+  "body": "Hi,\n\nI think invoice INV-5107 is wrong. We ordered 25 Aurora Candle Sets and our quote said 13.90 each, but the invoice seems to charge more. Can you check the amount please?\n\nThanks,\nHannah Brooks\nCopperkettle Kitchens"
+}

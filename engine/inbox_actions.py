@@ -42,8 +42,10 @@ class Loaded:
     proposal: Proposal
 
 
-def load_send_proposals(ws: Path, draft_ids: list[str]) -> list[Loaded]:
+def load_send_proposals(ws: Path, draft_ids: list[str], inbox: Path | None = None) -> list[Loaded]:
     """One proposal per requested draft. The recipient comes from the ORIGINAL inbound email, never from the draft.
+
+    `inbox` is where the original emails are read from. The host passes its own copy, because the sandbox can write to the workspace.
 
     Each file is read exactly once; what is returned is the only thing the seal and the sender use.
     """
@@ -58,7 +60,7 @@ def load_send_proposals(ws: Path, draft_ids: list[str]) -> list[Loaded]:
         email_id = str(draft.get("email_id", ""))
         if not re.fullmatch(r"email-\d{3}", email_id):
             raise ValueError(f"{draft_id}: bad email_id")
-        original = json.loads((ws / "inbox" / f"{email_id}.json").read_text())
+        original = json.loads(((inbox or ws / "inbox") / f"{email_id}.json").read_text())
         body = draft.get("body")
         parameters = {
             "to": original["from"]["address"],

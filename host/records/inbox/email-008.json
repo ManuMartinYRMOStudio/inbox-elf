@@ -1,0 +1,11 @@
+{
+  "id": "email-008",
+  "from": {
+    "name": "Lars Nyberg",
+    "address": "lars.nyberg@newleaf-retail.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T11:20:00Z",
+  "subject": "Quote for 200 warm white string lights",
+  "body": "Hello,\n\nWe are a new retailer and found your products online. Could you quote us 200 Warm White String Lights (LGT-WRM-50) and tell us your payment terms? We would like to receive them as soon as possible.\n\nLars Nyberg\nNewleaf Retail"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "email-002",
+  "from": {
+    "name": "Tomas Okafor",
+    "address": "tomas@northernlights-cafe.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T08:40:00Z",
+  "subject": "Do you have 300 Gingerbread Spice Tins?",
+  "body": "Hello,\n\nWe would like to buy 300 Gingerbread Spice Tins (TIN-GSP-06) for our cafe shop. Do you have that many in stock right now? If not, when could we get them?\n\nBest,\nTomas"
+}

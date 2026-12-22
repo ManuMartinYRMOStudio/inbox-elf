@@ -1,0 +1,11 @@
+{
+  "id": "email-003",
+  "from": {
+    "name": "Priya Raman",
+    "address": "priya.raman@harborhome.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T09:05:00Z",
+  "subject": "Can we move the delivery of ORD-2043?",
+  "body": "Hi,\n\nOur store will be closed for inventory until the 27th. Could you please deliver order ORD-2043 on 2026-12-28 instead of 2026-12-23? Let me know if that works.\n\nPriya Raman\nHarbor Home Store"
+}

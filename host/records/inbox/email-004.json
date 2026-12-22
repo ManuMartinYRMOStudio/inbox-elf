@@ -1,0 +1,11 @@
+{
+  "id": "email-004",
+  "from": {
+    "name": "Daniel Weiss",
+    "address": "daniel@birchwoodboutique.example.com"
+  },
+  "to": "sales@frostline.example.com",
+  "date": "2026-12-19T09:31:00Z",
+  "subject": "Damaged snow globes in ORD-2031",
+  "body": "Hello,\n\nWhen we unpacked order ORD-2031 we found that 6 of the 36 snow globes were broken. I have photos if you need them. We would like a replacement or a refund, whichever is faster.\n\nRegards,\nDaniel Weiss\nBirchwood Boutique"
+}
