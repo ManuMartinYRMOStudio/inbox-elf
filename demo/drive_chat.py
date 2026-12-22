@@ -90,6 +90,7 @@ with sync_playwright() as p:
             pg.get_by_role("button", name="Allow once").click(); log("human clicked Allow once")
             settle(pg, 200, 4); pg.screenshot(path=str(shots / "03-sent.png"))
             log(f"mails in Mailpit: {mail_count() - base}")
+            if mail_count() - base != 7: raise SystemExit("FAIL: expected 7 approved replies in Mailpit")
     if not a.no_netcheck:
         say(pg, PROMPT_3); log("prompt 3 (sandbox network self-check) sent")
         txt = settle(pg, 200, 4, approval_seen)
